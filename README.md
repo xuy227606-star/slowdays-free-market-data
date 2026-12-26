@@ -1,0 +1,449 @@
+# Slowdays Free Market Data — Telegraph Miner #7188
+
+A free, key-less **Cloudflare Worker** that answers five canonical
+[Telegraph Protocol](https://github.com/telegraphprotocol/telegraph-mcp) Intents
+from public, no-auth market-data endpoints:
+
+| Intent | Endpoint | Scored field | Unit |
+|---|---|---|---|
+| `STOCK_PRICE_ASX_EQUITY` | `GET /asx/price?ticker=BHP` | `price_aud` | AUD |
+| `STOCK_PRICE_US_EQUITY` | `GET /us/price?ticker=AAPL` | `price_usd` | USD |
+| `FX_NOW_EUR` | `GET /fx/rate?currency=EUR` | `rate` | units per 1 USD |
+| `FX_NOW_CAD` | `GET /fx/rate?currency=CAD` | `rate` | units per 1 USD |
+| `FX_NOW_SEK` | `GET /fx/rate?currency=SEK` | `rate` | units per 1 USD |
+
+- **Live base URL**: <https://slowdays-free-market-data.ethenxuy.workers.dev>
+- **Health**: <https://slowdays-free-market-data.ethenxuy.workers.dev/health>
+- **Miner YAML (hosted byte-for-byte)**: <https://slowdays-free-market-data.ethenxuy.workers.dev/miner.yaml>
+  — sha256 `fa9780e312a972290e3dc3e9cea2ed61e78a92b14b6280f679236b2a8e4816f3` (5,831 bytes; equals the on-chain `yamlHash`)
+- **Price**: $0.01 per answer (`min_price_usdc = 10000`), rate limit 2 req/s, `auth: none`
+- **Code licence**: MIT ([`LICENSE`](LICENSE)); upstream data sources are disclosed under
+  [Data sources & licence](#data-sources--licence)
+
+> **Scope and honesty note.** These are **delayed reference marks** (Yahoo Finance public
+> chart API — roughly 20 minutes delayed while the exchange trades, last close otherwise;
+> FX is a daily mid-market reference). They are **not** real-time or execution-grade prices.
+> Everything here is **testnet**: miner registration on **Ethereum Sepolia**, paid calls via
+> **x402 on Solana Devnet USDC**. No real money, no mainnet transactions. No independent
+> consumers yet — all usage so far is our own self-use.
+
+---
+
+## Status — Miner #7188
+
+| Item | Value |
+|---|---|
+| Registration ID / slug | `7188` / `slowdays-free-market-data` |
+| Network | Ethereum Sepolia |
+| Registration tx | `0x63b7f907ff351b5066a838cf9af956493b7e05203c397b46e70a225ea5a50a85` (block 12413772, 2026-12-26T03:20:06Z) |
+| Miner / fee address | `0xa13e1716645324df8068110bbc473bfc57912b14` |
+| Bond / min price (from tx) | 1.40 test USDC / 10,000 uUSDC ($0.01) |
+| `yamlUrl` | `https://slowdays-free-market-data.ethenxuy.workers.dev/miner.yaml` |
+| `yaml_hash` | `fa9780e312a972290e3dc3e9cea2ed61e78a92b14b6280f679236b2a8e4816f3` |
+| Activation status | **`active`** since `2026-12-26T11:17:56Z`, `rejection_reason: null` |
+| Node record | <https://devnode.telegraphprotocol.com/api/miners/7188> |
+| Worker live since | 2026-12-26T02:58Z (Cloudflare Workers global edge) |
+
+The node record is snapshotted in
+[`evidence/live-evidence/devnode-miner-7188-active-20261226T1143Z.json`](evidence/live-evidence/devnode-miner-7188-active-20261226T1143Z.json)
+(plus the earlier pending snapshot `devnode-miner-7188.json` and `devnode-miner-7188-validation.json`).
+
+---
+
+## Architecture
+
+```text
+                         ┌───────────────────────────────────────────────────┐
+   Telegraph MCP client  │  Telegraph devnode / router                       │
+   telegraph_ask_miner ──▶  • miner registration #7188 (Ethereum Sepolia)   │
+   (x402 payment)        │  • intent validation, ranking, jobs, receipts     │
+                         └───────────────────────┬───────────────────────────┘
+   curl / any HTTP client                        │  HTTPS GET  (no auth key)
+   (no API key needed) ─────────────────────────▶│
+                                                 ▼
+                    ┌────────────────────────────────────────────────────────┐
+                    │  Cloudflare Worker: slowdays-free-market-data          │
+                    │  https://slowdays-free-market-data.ethenxuy.workers.dev│
+                    │                                                        │
+                    │  GET /asx/price?ticker=BHP      → STOCK_PRICE_ASX_EQUITY│
+                    │  GET /us/price?ticker=AAPL      → STOCK_PRICE_US_EQUITY │
+                    │  GET /fx/rate?currency=EUR      → FX_NOW_EUR/CAD/SEK    │
+                    │  GET /health                    → liveness (no intent)  │
+                    │  GET /miner.yaml                → exact miner.yaml bytes│
+                    │                                                        │
+                    │  1. validate input (4xx on bad input, never guess)     │
+                    │  2. cache: equities 60 s, FX 300 s (Cache API + memory)│
+                    │  3. range-check answer → JSON with as_of/source/delayed│
+                    └───────┬───────────────────────────────────┬────────────┘
+                            │  subrequest                       │  subrequest (fallback)
+                            ▼                                   ▼
+             Yahoo Finance public chart API          open.er-api.com v6 latest/USD
+             query1.finance.yahoo.com  ──fallback──▶ query2.finance.yahoo.com
+             (delayed equity quotes)                 api.frankfurter.dev v1 (ECB) fallback
+                                                     (daily USD mid-market rates)
+```
+
+- Pure ES module, **zero dependencies**; the same `src/worker.js` runs in Cloudflare
+  Workers and under Node ≥ 20 for the local test suite.
+- Every answer carries the scored field, its unit, `quote_time` / `rate_date`, the read
+  time `as_of` (UTC), `source`, and a `delayed: true` flag (equities).
+- Unknown or invalid input returns an explicit JSON error (`4xx`), never a fabricated value.
+
+---
+
+## Quickstart
+
+### 1. Call the live Worker (no key, no account)
+
+```bash
+curl -s "https://slowdays-free-market-data.ethenxuy.workers.dev/health"
+```
+
+```json
+{"ok":true,"service":"slowdays-free-market-data","version":"1.0.0","time":"2026-12-26T03:26:47Z",
+ "endpoints":[{"path":"/asx/price","params":"ticker=BHP","intent":"STOCK_PRICE_ASX_EQUITY","field":"price_aud"},
+              {"path":"/us/price","params":"ticker=AAPL","intent":"STOCK_PRICE_US_EQUITY","field":"price_usd"},
+              {"path":"/fx/rate","params":"currency=EUR","intent":"FX_NOW_EUR|FX_NOW_CAD|FX_NOW_SEK","field":"rate"}],
+ "intents":["STOCK_PRICE_ASX_EQUITY","STOCK_PRICE_US_EQUITY","FX_NOW_EUR","FX_NOW_CAD","FX_NOW_SEK"]}
+```
+
+```bash
+curl -s "https://slowdays-free-market-data.ethenxuy.workers.dev/asx/price?ticker=BHP"
+```
+
+```json
+{"ok":true,"ticker":"BHP","symbol":"BHP.AX","price_aud":58.66,"currency":"AUD","exchange":"ASX",
+ "name":"BHP Group Limited","previous_close":57.81,"change_percent":1.47,
+ "quote_time":"2026-12-24T03:10:04Z","as_of":"2026-12-26T03:26:48Z","timezone":"Australia/Sydney",
+ "delayed":true,"source":"Yahoo Finance chart API (query1.finance.yahoo.com, delayed quote)"}
+```
+
+```bash
+curl -s "https://slowdays-free-market-data.ethenxuy.workers.dev/us/price?ticker=AAPL"
+curl -s "https://slowdays-free-market-data.ethenxuy.workers.dev/fx/rate?currency=EUR"
+```
+
+```json
+{"ok":true,"base":"USD","currency":"EUR","rate":0.934596,
+ "rate_date":"Sat, 26 Dec 2026 00:02:31 +0000","as_of":"2026-12-26T00:02:31Z",
+ "next_update":"Sun, 27 Dec 2026 00:09:01 +0000","provider":"https://www.exchangerate-api.com",
+ "source":"open.er-api.com v6 USD reference rates (daily mid-market)",
+ "note":"rate = units of the currency per one US dollar (USD/{currency})"}
+```
+
+```bash
+curl -s "https://slowdays-free-market-data.ethenxuy.workers.dev/miner.yaml" | sha256sum
+# fa9780e312a972290e3dc3e9cea2ed61e78a92b14b6280f679236b2a8e4816f3  -
+```
+
+### 2. Call it through Telegraph MCP
+
+```bash
+npx -y @telegraphprotocol/telegraph-protocol-mcp@2.4.4
+# stdio MCP server (protocol 2025-06-18); configure your Anjoman API key as described at
+# https://anjoman.ai/docs/using/mcp-server#any-mcp-client
+```
+
+Then call `telegraph_ask_miner` with:
+
+```json
+{"miner":"slowdays-free-market-data","intent":"STOCK_PRICE_ASX_EQUITY","params":{"ticker":"BHP"},
+ "question":"What is the current share price of BHP (ASX:BHP) in Australian dollars?"}
+```
+
+$0.01 per call. Spend limits used in the recorded evidence: 0.05 USD per ask, 1 USD/day.
+Payment in the evidence below is x402 on Solana Devnet (testnet USDC, no real money).
+
+### 3. Run it yourself / run the tests
+
+```bash
+node test/local-test.mjs        # 29/29 passed (hits the live free upstreams; needs network)
+python3 test/validate_yaml.py   # 0 failed, 0 warnings (PyYAML + live devnode intent definitions)
+python3 test/embed_yaml.py      # regenerates src/miner-yaml.js from miner.yaml (exact bytes)
+```
+
+To deploy to your own Cloudflare account: `npx wrangler deploy` (config in `wrangler.toml`,
+no account ID or credentials committed). **Do not edit `miner.yaml`** unless you intend to
+re-register: its sha256 must stay equal to the on-chain `yamlHash`
+(`fa9780e3…16f3`). If you do edit it, re-run `test/embed_yaml.py`, `test/validate_yaml.py`,
+recompute sha256, and redeploy both modules.
+
+---
+
+## Validation matrix
+
+First-pass validation by the Telegraph devnode after registration (from
+`GET /api/miners/7188`, snapshot
+[`evidence/live-evidence/devnode-miner-7188-active-20261226T1143Z.json`](evidence/live-evidence/devnode-miner-7188-active-20261226T1143Z.json)):
+
+| Intent | Endpoint | State | Basis | Asked / Answered / Graded / Passed | Decided (UTC) | Attempts | Routable |
+|---|---|---|---|---|---|---|---|
+| `STOCK_PRICE_ASX_EQUITY` | `/asx/price` | approved | graded | 5 / 5 / 5 / 5 | 2026-12-26T03:21:50Z | 1 | true |
+| `STOCK_PRICE_US_EQUITY` | `/us/price` | approved | graded | 3 / 3 / 3 / 3 | 2026-12-26T03:21:04Z | 1 | true |
+| `FX_NOW_EUR` | `/fx/rate` | approved | graded | 1 / 1 / 1 / 1 | 2026-12-26T03:21:39Z | 1 | true |
+| `FX_NOW_CAD` | `/fx/rate` | approved | liveness_only | 1 / 1 / 1 / 1 | 2026-12-26T09:42:23Z | 1 | true |
+| `FX_NOW_SEK` | `/fx/rate` | approved | graded | 1 / 1 / 1 / 1 | 2026-12-26T06:37:21Z | 1 | true |
+
+`FX_NOW_CAD` was validated on **liveness only** (not graded) — stated as such, not upgraded.
+
+Live sample answers from the local test run of 2026-12-26T12:54Z
+([`test/last-run.json`](test/last-run.json), 29/29 passed, Node v22.21.1):
+
+| Intent | Input | Answer | Quote / rate time (UTC) |
+|---|---|---:|---|
+| `STOCK_PRICE_ASX_EQUITY` | `BHP` | 58.66 AUD | 2026-12-24T03:10:04Z |
+| `STOCK_PRICE_ASX_EQUITY` | `CBA` | 161.10 AUD | 2026-12-24T03:11:55Z |
+| `STOCK_PRICE_ASX_EQUITY` | `CSL` | 199.85 AUD | 2026-12-24T03:16:22Z |
+| `STOCK_PRICE_ASX_EQUITY` | `NAB` | 35.87 AUD | 2026-12-24T03:10:02Z |
+| `STOCK_PRICE_ASX_EQUITY` | `WBC` | 33.90 AUD | 2026-12-24T03:10:03Z |
+| `STOCK_PRICE_US_EQUITY` | `AAPL` | 345.67 USD | 2026-12-24T18:00:01Z |
+| `STOCK_PRICE_US_EQUITY` | `MSFT` | 466.63 USD | 2026-12-24T18:00:01Z |
+| `STOCK_PRICE_US_EQUITY` | `GOOGL` | 292.91 USD | 2026-12-24T18:00:01Z |
+| `STOCK_PRICE_US_EQUITY` | `AMZN` | 274.21 USD | 2026-12-24T18:00:01Z |
+| `STOCK_PRICE_US_EQUITY` | `NVDA` | 141.83 USD | 2026-12-24T18:00:00Z |
+| `FX_NOW_EUR` | `EUR` | 0.934596 | Sat, 26 Dec 2026 00:02:31 +0000 (0.045% vs ECB) |
+| `FX_NOW_CAD` | `CAD` | 1.434862 | Sat, 26 Dec 2026 00:02:31 +0000 (0.107% vs ECB) |
+| `FX_NOW_SEK` | `SEK` | 10.496874 | Sat, 26 Dec 2026 00:02:31 +0000 (0.103% vs ECB) |
+
+2026-12-26 was a Saturday; ASX/US equity quotes are the last close from Friday
+2026-12-24, which is why `quote_time` is 2026-12-24 while `as_of` is the read time.
+
+### Test suite (29/29 passed)
+
+| Group | Coverage | Result |
+|---|---|---|
+| Health | `/health` returns service, version 1.0.0, 5 intents | 1 PASS |
+| ASX (5 tickers) | BHP, CBA, CSL, NAB, WBC → `price_aud`, AUD, quote_time, source | 5 PASS |
+| US (5 tickers) | AAPL, MSFT, GOOGL, AMZN, NVDA → `price_usd`, USD, quote_time, source | 5 PASS |
+| FX (3 currencies) | EUR, CAD, SEK → `rate` per USD + ECB cross-check (< 3%) | 3 PASS |
+| Error paths | missing/invalid ticker (`BHP;DROP TABLE`, `../../etc`), missing/unsupported currency (`XYZ`), unknown route, `POST` → 405, nonexistent ASX code `ZZQX` → 404 `ticker_not_found`, `CBA.AX` → `CBA` normalisation | 9 PASS |
+| Cache | FX miss → hit with identical payload; US quote miss → hit | 2 PASS |
+| Offline fixtures | Yahoo "Not Found" payload → 404 `ticker_not_found`; open.er-api.com 503 → fallback to api.frankfurter.dev (ECB 0.93502); all upstreams down → 502 `upstream_unavailable` | 3 PASS |
+
+`python3 test/validate_yaml.py` → **0 failed, 0 warnings** (schema, endpoints, intent mapping
+against live devnode intent definitions, output field names, FX const currencies).
+
+---
+
+## Latency & cost
+
+### Latency (measured `curl --write-out %{time_total}` against the live Worker, 2026-12-26T12:27Z)
+
+| Request | HTTP | `time_total` | Note |
+|---|---:|---:|---|
+| `GET /health` | 200 | 0.056 s | no upstream call |
+| `GET /asx/price?ticker=BHP` | 200 | 0.118 s | 1 subrequest (Yahoo), fresh |
+| `GET /fx/rate?currency=EUR` | 200 | 0.764 s | 1 subrequest (open.er-api.com), uncached |
+| `GET /asx/price?ticker=ZZQX` | 404 | 0.174 s | upstream 404 → explicit `ticker_not_found` |
+| `GET /fx/rate?currency=JPY` | 400 | 0.049 s | rejected locally before any upstream call |
+
+Local Node run of `test/local-test.mjs` (2026-12-26T12:54Z, `test/last-run.json`):
+ASX equity quotes 41–118 ms, US equity quotes 41–51 ms, first FX call 459 ms (includes
+DNS/TLS to the upstreams), cache hit 0 ms (cold cache check 151 ms → hit 0 ms). Every
+response carries `x-miner-cache: hit|miss`.
+
+### Cost & serving economics
+
+| Item | Value |
+|---|---|
+| Price per answer | $0.01 (on-chain `minPriceUsdc = 10000` uUSDC) |
+| Upstream cost | $0 — free, public, unauthenticated endpoints (Yahoo chart API, open.er-api.com, api.frankfurter.dev) |
+| Compute | Cloudflare Workers (free plan: 100,000 requests/day); zero bindings, zero API keys |
+| Rate limit | 2 req/s, circuit threshold 5 / cooldown 30 s (declared in `miner.yaml`) |
+| Cache | equities 60 s, FX 300 s (edge Cache API + in-memory fallback) to stay inside fair use of the free upstreams |
+| Costs of our own test traffic | 6 paid asks total on 2026-12-26: 4 ranked `telegraph_ask` (routed to higher-ranked miners 7046/6255/6287, not #7188) + 2 direct `telegraph_ask_miner` to #7188 = $0.06 Solana Devnet USDC (testnet, faucet) |
+
+---
+
+## Direct paid calls to #7188 (telegraph_ask_miner)
+
+Two direct calls were sent through Telegraph MCP
+(`@telegraphprotocol/telegraph-protocol-mcp@2.4.4`, Node v22.21.1, MCP protocol
+2025-06-18) with `miner: "slowdays-free-market-data"` after activation, paid $0.01 each
+via x402 on **Solana Devnet**. Receipts and session logs are in
+[`evidence/direct-ask-7188-2026-12-26.json`](evidence/direct-ask-7188-2026-12-26.json)
+and [`evidence/mcp-sessions/`](evidence/mcp-sessions/).
+
+| # | Intent / params | Answer | Receipt hash | Receipt time (UTC) | Solana Devnet tx | Tx blockTime | CF Workers Analytics bucket |
+|---|---|---|---|---|---|---|---|
+| 1 | `STOCK_PRICE_ASX_EQUITY` `{ticker:"BHP"}` | `price_aud: 58.66` (quote_time 2026-12-24T03:10:04Z, delayed:true) | `0x41de91722cdd6baadb4e09478ec568ed382958843f8ca348d06adaba71b5b84b` | `1798285331` → 2026-12-26T11:42:11Z | `3gSyT9rgd7StifNKKD2h4wxZBcY55iB3NCzdubKdbdL9QLxPyGT4rNV3frW7jBpvQKz9GKd4MgWkEhhuZbcCQevm` (slot 537294551, err null) | 1798285330 → 11:42:10Z | 11:42:11Z: 1 request / 0 errors / 1 subrequest |
+| 2 | `FX_NOW_EUR` `{currency:"EUR"}` | `rate: 0.934596` | `0x92157335099eb50d466f280019acb78ac832a029e41b6a5de65580c5401d3ef8` | `1798285359` → 2026-12-26T11:42:39Z | `JCy5Yx6gz6NgQG2Ui6BsApT8iQZJxVPMboSAoZFrvAa3pVZvjD1obD6cnMTCz1K5k1bKqZgBzGyHM8APN389XCi` (slot 537294662, err null) | 1798285357 → 11:42:37Z | 11:42:38Z: 1 request / 0 errors / 1 subrequest |
+
+Both receipts: `rail: x402`, `settlement: onchain`, `chain: solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1`
+(Solana Devnet), `amount_uusdc: 10000`, `miner: "7188"`, `field_status: ok`.
+
+**Same-second cross-check.** Each paid request is independently visible in three places:
+the Telegraph receipt timestamp, the Solana Devnet transaction `blockTime`, and the
+Cloudflare Workers Analytics bucket for script `slowdays-free-market-data` (1 request,
+0 errors, 1 subrequest each). The `raw_result` fields returned by Telegraph
+(`ok`, `ticker`, `symbol`, `price_aud`, `change_percent`, `quote_time`, `as_of`,
+`delayed`, `source`, `timezone`) are identical to a direct `GET` of the Worker two
+minutes earlier and to the Worker's own response shape. Analytics raw responses:
+[`evidence/cf-analytics-20261226-after-direct-asks.json`](evidence/cf-analytics-20261226-after-direct-asks.json)
+and [`evidence/cf-analytics-20261226.json`](evidence/cf-analytics-20261226.json).
+
+### Ranking snapshot (free `telegraph_find_miners`, 2026-12-26T11:43Z)
+
+| Intent | Miners in list | #7188 rank / score |
+|---|---:|---|
+| `STOCK_PRICE_ASX_EQUITY` | 6 | **#4** / 1.0 |
+| `FX_NOW_SEK` | 50 | **#27** / 0.9 |
+| `STOCK_PRICE_US_EQUITY` | 41 | active, not yet ranked |
+| `FX_NOW_EUR` | 51 | active, not yet ranked |
+| `FX_NOW_CAD` | 50 | active, not yet ranked |
+
+Ranked routing (`telegraph_ask`) has **not** yet earned points for #7188: four ranked
+asks on 2026-12-26 were routed to higher-ranked existing miners (7046, 6255, 6287) while
+#7188 was pending. Direct routing (`telegraph_ask_miner`) works, as shown above.
+
+---
+
+## Failure cases (live, 2026-12-26)
+
+| Request | HTTP | Body |
+|---|---:|---|
+| `GET /asx/price?ticker=ZZQX` | 404 | `{"ok":false,"error":"ticker_not_found","message":"No quote found for symbol ZZQX.AX","attempts":["query1.finance.yahoo.com: HTTP 404","query2.finance.yahoo.com: HTTP 404"]}` |
+| `GET /fx/rate?currency=JPY` | 400 | `{"ok":false,"error":"unsupported_currency","message":"Currency JPY is not served by this miner","supported":["EUR","CAD","SEK"]}` |
+| `GET /asx/price` (no ticker) | 400 | `{"ok":false,"error":"missing_ticker",…}` |
+| `GET /asx/price?ticker=BHP%3BDROP%20TABLE` | 400 | `{"ok":false,"error":"invalid_ticker",…}` |
+| `GET /us/price?ticker=..%2F..%2Fetc` | 400 | `{"ok":false,"error":"invalid_ticker",…}` |
+| `GET /nope` | 404 | `{"ok":false,"error":"route_not_found",…}` |
+| `POST /asx/price` | 405 | `{"ok":false,"error":"method_not_allowed","message":"Only GET is supported"}` |
+| all upstreams down | 502 | `{"ok":false,"error":"upstream_unavailable",…}` (offline fixture) |
+
+Error codes: `missing_ticker`, `invalid_ticker`, `ticker_not_found`, `missing_currency`,
+`unsupported_currency`, `route_not_found`, `method_not_allowed`, `upstream_unavailable`,
+`upstream_no_price`, `upstream_bad_payload`, `upstream_no_rate`, `value_out_of_range`,
+`internal_error`.
+
+---
+
+## Data sources & licence
+
+- **Our code** (this repository: Worker, tests, this README, `miner.yaml`): **MIT License**,
+  see [`LICENSE`](LICENSE). No third-party code is reused or vendored — the Worker is a
+  single ES module with zero runtime dependencies.
+- **Equity prices** — Yahoo Finance public chart API
+  (`https://query1.finance.yahoo.com/v8/finance/chart/{SYMBOL}?range=1d&interval=1m`,
+  fallback host `query2.finance.yahoo.com`). Public, unauthenticated endpoint; responses are
+  **delayed** quotes (about 20 minutes while the exchange trades, closing price otherwise).
+  Every response carries `source` and `delayed: true`. The data remains subject to Yahoo's
+  own terms; no licence for the upstream data is claimed here.
+- **FX rates** — open.er-api.com v6 USD reference rates
+  (`https://open.er-api.com/v6/latest/USD`; daily mid-market, `provider` field
+  `https://www.exchangerate-api.com`), with `https://api.frankfurter.dev/v1/latest?base=USD`
+  (ECB daily reference rates) as fallback when the primary is unavailable. Daily reference
+  rates, not intraday quotes.
+- **What is not claimed**: this miner is not a real-time feed and not an execution-grade
+  price source; it is intended for research, audit trails, and simulated/auditable
+  hedge-trigger inputs. This repository does not redistribute upstream market data; the
+  small JSON files under `evidence/` are point-in-time API responses kept for reproducibility.
+- **Attribution in the payload**: every success response includes a `source` field naming
+  the upstream host/feed, and FX responses include the `provider` and a `note` stating that
+  `rate` is units of the currency per 1 USD.
+
+---
+
+## Platform onchain schema note (`onchain.ready=false`)
+
+The devnode reports `onchain.ready = false` for the `STOCK_PRICE_ASX_EQUITY` intent
+definition (the *intent*, not this miner):
+
+```json
+"onchain": {
+  "format_version": 1,
+  "ready": false,
+  "reason": "number field \"price_aud\" has no decimals",
+  "request": [],
+  "response": [{"name": "price_aud", "type": "number", "slot": "integers", "index": 0,
+                "unit": "Australian dollars", "range": [0.001, 1000000]}],
+  "served_by": "STOCK_PRICE_ASX_EQUITY"
+}
+```
+
+Source: `GET https://devnode.telegraphprotocol.com/engine/v1/intents/STOCK_PRICE_ASX_EQUITY`
+(snapshot, 2026-12-26T11:26Z: [`evidence/live-evidence/devnode-intent-STOCK_PRICE_ASX_EQUITY.json`](evidence/live-evidence/devnode-intent-STOCK_PRICE_ASX_EQUITY.json)).
+
+- The `onchain` block is built by the node from the intent's own field definition (before
+  any miner is chosen); the same flag applies to every ASX miner on that intent. It is a
+  **platform-side intent schema item**, not a setting in `miner.yaml`.
+- For this miner the intent is lifecycle `active`, validation `approved`, `routable: true`,
+  and direct paid calls succeed (58.66 AUD returned, see receipts above).
+- We deliberately did not change `miner.yaml` or return `price_aud` as integer cents:
+  changing the YAML would change its sha256 away from the on-chain `yamlHash`, and integer
+  cents would break the intent's comparator tolerance. Long-term effect of `onchain.ready=false`
+  on on-chain job scoring is unknown.
+
+---
+
+## Limitations
+
+- **5 Intents only**: ASX equities in AUD, US equities in USD, and USD→EUR/CAD/SEK FX.
+  Other currencies/tickers return explicit errors.
+- **Delayed / reference data**: equities are ~20 min delayed during market hours (last close
+  otherwise); FX is a daily mid-market reference that updates once per day.
+- **Testnet only**: registration is on Ethereum Sepolia; paid calls settled on Solana Devnet
+  USDC via x402. No real money, no mainnet activity.
+- **Anjoman escrow**: the dashboard escrow deposit currently fails with a platform paymaster
+  error (reference `565f4be2`); the account's Solana x402 payment path was used instead, so
+  escrow balance stayed $0.
+- **Usage so far is self-use**: no independent consumer groups yet; ranked routing not yet
+  earned. See the ranking snapshot above.
+- **No SLA**: best-effort free service on Cloudflare Workers; upstream free endpoints can be
+  slow or unavailable (handled with fallback hosts and explicit 502 errors).
+- `FX_NOW_CAD` validation basis is `liveness_only`; the other four are `graded`.
+- **AI-assisted work**; all numbers in this README come from the evidence files linked here.
+
+---
+
+## Evidence index
+
+All files under [`evidence/`](evidence/) are redacted: no API keys, no email addresses, no
+auth headers, no local paths. Transient HTTP headers (cf-ray/NEL tokens) were omitted.
+
+| File | What it shows |
+|---|---|
+| [`evidence/direct-ask-7188-2026-12-26.md`](evidence/direct-ask-7188-2026-12-26.md) / `.json` | Structured record of the 2 direct `telegraph_ask_miner` calls: questions, params, answers, receipts, Solana Devnet settlement, cross-check, ranking snapshot |
+| [`evidence/cf-analytics-20261226-after-direct-asks.json`](evidence/cf-analytics-20261226-after-direct-asks.json) | Cloudflare Workers Analytics hourly buckets around the 2 direct asks (11:42:11Z / 11:42:38Z: 1 req / 0 err / 1 subrequest each) |
+| [`evidence/cf-analytics-20261226.json`](evidence/cf-analytics-20261226.json) | Wider Cloudflare Workers Analytics export for 2026-12-26 |
+| [`evidence/mcp-sessions/session-20261226-05-*`](evidence/mcp-sessions/) | MCP stdio transcripts: tools/list, `telegraph_find_miners`, `telegraph_account`, direct ask ASX BHP (request + result + receipt) |
+| [`evidence/mcp-sessions/session-20261226-06-*`](evidence/mcp-sessions/) | MCP stdio transcripts: direct ask FX EUR, `telegraph_find_miners` FX, account after |
+| [`evidence/mcp-sessions/session-20261226-07-*`](evidence/mcp-sessions/) | Free `telegraph_find_miners` ranking snapshots for the 5 intents (11:43Z) |
+| [`evidence/live-evidence/health.json`](evidence/live-evidence/health.json) | Live `GET /health` 200 response (2026-12-26T03:26:47Z) |
+| [`evidence/live-evidence/asx_BHP.json`](evidence/live-evidence/asx_BHP.json), `us_AAPL.json`, `fx_EUR.json`, `fx_CAD.json`, `fx_SEK.json` | Live 200 responses for one sample input per endpoint |
+| [`evidence/live-evidence/asx_unknown_404.json`](evidence/live-evidence/asx_unknown_404.json) | Live 404 `ticker_not_found` for `ZZQX` |
+| [`evidence/live-evidence/devnode-miner-7188-active-20261226T1143Z.json`](evidence/live-evidence/devnode-miner-7188-active-20261226T1143Z.json) | Node record: active, 5/5 approved, routable=true, `rejection_reason: null` |
+| [`evidence/live-evidence/devnode-miner-7188.json`](evidence/live-evidence/devnode-miner-7188.json), `devnode-miner-7188-validation.json` | Earlier pending-state snapshots (before CAD/SEK finished) kept for history |
+| [`evidence/live-evidence/devnode-intent-STOCK_PRICE_ASX_EQUITY.json`](evidence/live-evidence/devnode-intent-STOCK_PRICE_ASX_EQUITY.json) | Intent definition incl. the `onchain.ready=false` block quoted above |
+| [`test/last-run.json`](test/last-run.json) | Full 29/29 local test run (live values, error paths, cache, fixtures) |
+| [`miner.yaml`](miner.yaml) | Exact miner definition whose sha256 equals the on-chain `yamlHash` |
+
+---
+
+## Repository layout
+
+```text
+.
+├── README.md
+├── LICENSE                     # MIT (our code)
+├── miner.yaml                  # Telegraph Miner Standard v2 (do not edit; sha256 = on-chain yamlHash)
+├── wrangler.toml               # Cloudflare Worker config (no account ID, no credentials)
+├── package.json                # npm test / npm run validate-yaml
+├── src/
+│   ├── worker.js               # Worker (pure ES module, zero dependencies)
+│   └── miner-yaml.js           # generated by test/embed_yaml.py; served at GET /miner.yaml
+├── test/
+│   ├── local-test.mjs          # 29 checks against live free upstreams / error paths / cache / fixtures
+│   ├── validate_yaml.py        # miner.yaml validation against live devnode intent definitions
+│   ├── embed_yaml.py           # regenerate src/miner-yaml.js from miner.yaml
+│   └── last-run.json           # evidence of the last local test run (29/29)
+└── evidence/
+    ├── direct-ask-7188-2026-12-26.{md,json}
+    ├── cf-analytics-20261226*.json
+    ├── live-evidence/*.json
+    └── mcp-sessions/session-20261226-0{5,6,7}-*
+```
+
+## Licence
+
+[MIT](LICENSE) © 2026 Slowdays (`xuy227606-star`)

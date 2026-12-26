@@ -1,0 +1,1 @@
+{"ok":true,"ticker":"AAPL","symbol":"AAPL","price_usd":345.67,"currency":"USD","exchange":"NasdaqGS","name":"Apple Inc.","previous_close":342.43,"change_percent":0.946,"quote_time":"2026-12-24T18:00:01Z","as_of":"2026-12-26T03:26:48Z","timezone":"America/New_York","delayed":true,"source":"Yahoo Finance chart API (query1.finance.yahoo.com, delayed quote)"}

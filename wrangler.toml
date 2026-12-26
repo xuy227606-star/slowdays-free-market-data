@@ -1,0 +1,8 @@
+# Cloudflare Worker config for slowdays-free-market-data
+# Live at https://slowdays-free-market-data.ethenxuy.workers.dev (workers_dev route enabled)
+name = "slowdays-free-market-data"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# No routes, no account_id, no credentials: the Worker needs no bindings or API keys.

@@ -1,0 +1,190 @@
+# Telegraph Miner Standard YAML (v2) — deployed 2026-12-26.
+# Live Worker: https://slowdays-free-market-data.ethenxuy.workers.dev
+# sha256 was recomputed after setting base_url; do not edit without re-hashing.
+version: "1"
+kind: miner
+slug: slowdays-free-market-data
+protocol: generic
+name: Slowdays Free Market Data (ASX & US equities, USD FX)
+description: >-
+  Free, zero-key market data. Current ASX share prices in Australian dollars
+  (ASX ticker codes) and US share prices in US dollars from Yahoo Finance's
+  public chart API (delayed quotes), plus USD reference exchange rates for EUR,
+  CAD and SEK from open.er-api.com daily rates with ECB rates via
+  api.frankfurter.dev as fallback. Every answer carries the scored field, the
+  quote or rate time, the read time, the unit and the source; an unknown ticker
+  or an unsupported currency returns an explicit error and never a guess.
+
+# Deployed Worker host (Cloudflare Workers, subdomain ethenxuy).
+base_url: https://slowdays-free-market-data.ethenxuy.workers.dev
+
+docs:
+  website: https://slowdays.cv
+
+auth:
+  type: none
+
+rate_limit_per_sec: 2
+cache_ttl_sec: 60
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+
+endpoints:
+  - path: /asx/price
+    external_path: /asx/price
+    method: GET
+    description: >-
+      Current share price of an ASX-listed company in Australian dollars, read
+      from Yahoo Finance's public chart API (about 20 minutes delayed while ASX
+      trades, closing price after the close). Returns price_aud as a number
+      plus the ticker, quote time, previous close and source.
+    intents: [STOCK_PRICE_ASX_EQUITY]
+    params:
+      query:
+        required:
+          - name: ticker
+            type: string
+            intents: ["*"]
+            description: >-
+              ASX ticker code, 1-10 characters (letters, digits or hyphen),
+              upper case, without the .AX suffix. Examples: BHP, CBA, CSL, NAB,
+              WBC.
+
+  - path: /us/price
+    external_path: /us/price
+    method: GET
+    description: >-
+      Current share price of a US-listed company in US dollars, read from
+      Yahoo Finance's public chart API (delayed). Returns price_usd as a number
+      plus the ticker, quote time, previous close and source.
+    intents: [STOCK_PRICE_US_EQUITY]
+    params:
+      query:
+        required:
+          - name: ticker
+            type: string
+            intents: ["*"]
+            description: >-
+              US ticker symbol, 1-10 characters (letters, digits, dot or
+              hyphen), upper case. Examples: AAPL, MSFT, GOOGL, AMZN, NVDA.
+
+  - path: /fx/rate
+    external_path: /fx/rate
+    method: GET
+    description: >-
+      Current USD reference exchange rate: how many units of the requested
+      currency one US dollar buys, from open.er-api.com daily mid-market rates
+      with api.frankfurter.dev (ECB) as fallback. Returns rate with up to 6
+      decimals, the rate date and the source.
+    intents: [FX_NOW_EUR, FX_NOW_CAD, FX_NOW_SEK]
+    params:
+      query:
+        required:
+          - name: currency
+            type: string
+            intents: ["*"]
+            description: ISO 4217 currency code quoted per US dollar. Supported values are EUR (FX_NOW_EUR), CAD (FX_NOW_CAD) and SEK (FX_NOW_SEK).
+
+input_schema:
+  type: object
+  description: >-
+    Query parameters used by this miner's endpoints. STOCK_PRICE_ASX_EQUITY and
+    STOCK_PRICE_US_EQUITY take ticker; FX_NOW_EUR, FX_NOW_CAD and FX_NOW_SEK
+    take currency.
+  properties:
+    ticker:
+      type: string
+      description: >-
+        Upper-case ticker code: an ASX code without the .AX suffix for
+        STOCK_PRICE_ASX_EQUITY (e.g. BHP, CBA, CSL, NAB, WBC) or a US ticker
+        symbol for STOCK_PRICE_US_EQUITY (e.g. AAPL, MSFT, GOOGL, AMZN, NVDA).
+    currency:
+      type: string
+      enum: [EUR, CAD, SEK]
+      description: >-
+        ISO 4217 currency code quoted per US dollar: EUR for FX_NOW_EUR, CAD
+        for FX_NOW_CAD, SEK for FX_NOW_SEK.
+
+output_schema:
+  type: object
+  description: >-
+    JSON answer. Every response carries ok, the scored field (price_aud,
+    price_usd or rate), its currency unit, the quote/rate time and the read
+    time as_of in UTC, the source and a delayed flag.
+  properties:
+    ok:
+      type: boolean
+    ticker:
+      type: string
+    price_aud:
+      type: number
+      description: Current ASX share price in Australian dollars (STOCK_PRICE_ASX_EQUITY).
+    price_usd:
+      type: number
+      description: Current US share price in US dollars (STOCK_PRICE_US_EQUITY).
+    rate:
+      type: number
+      description: Units of the requested currency per one US dollar (FX_NOW_EUR, FX_NOW_CAD, FX_NOW_SEK).
+    currency:
+      type: string
+    as_of:
+      type: string
+    source:
+      type: string
+
+semantics:
+  signal_mapping:
+    label_field: ok
+  supported_intents:
+    - STOCK_PRICE_ASX_EQUITY
+    - STOCK_PRICE_US_EQUITY
+    - FX_NOW_EUR
+    - FX_NOW_CAD
+    - FX_NOW_SEK
+
+intent_mapping:
+  STOCK_PRICE_ASX_EQUITY:
+    endpoint: /asx/price
+    input:
+      ticker:
+        from: ticker
+        how: "ASX ticker code in upper case without the .AX suffix, e.g. BHP"
+    output:
+      price_aud:
+        path: price_aud
+  STOCK_PRICE_US_EQUITY:
+    endpoint: /us/price
+    input:
+      ticker:
+        from: ticker
+        how: "US ticker symbol in upper case, e.g. AAPL"
+    output:
+      price_usd:
+        path: price_usd
+  FX_NOW_EUR:
+    endpoint: /fx/rate
+    input:
+      currency:
+        from: const
+        value: EUR
+    output:
+      rate:
+        path: rate
+  FX_NOW_CAD:
+    endpoint: /fx/rate
+    input:
+      currency:
+        from: const
+        value: CAD
+    output:
+      rate:
+        path: rate
+  FX_NOW_SEK:
+    endpoint: /fx/rate
+    input:
+      currency:
+        from: const
+        value: SEK
+    output:
+      rate:
+        path: rate

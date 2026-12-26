@@ -1,0 +1,59 @@
+{
+  "server": {
+    "name": "telegraph",
+    "title": "Telegraph Protocol",
+    "version": "2.4.4",
+    "websiteUrl": "https://anjoman.ai"
+  },
+  "protocolVersion": "2025-06-18",
+  "tools": [
+    "telegraph_ask",
+    "telegraph_ask_miner",
+    "telegraph_find_intents",
+    "telegraph_intent",
+    "telegraph_find_miners",
+    "telegraph_ranking",
+    "telegraph_account",
+    "telegraph_docs"
+  ],
+  "calls": [
+    {
+      "name": "telegraph_find_miners",
+      "arguments": {
+        "intent": "STOCK_PRICE_ASX_EQUITY"
+      },
+      "isError": false,
+      "excerpt": "{\n  \"intent\": \"STOCK_PRICE_ASX_EQUITY\",\n  \"count\": 6,\n  \"miners\": [\n    {\n      \"id\": \"7043\",\n      \"slug\": \"asx-share-price\",\n      \"name\": \"ASX Share Price (exchange quote, Yahoo cross-check) by AdversarialEval\",\n      \"status\": \"active\",\n      \"price_usd\": 0.01,\n      \"rank\": 1,\n      \"score\": 1,\n      \"requests_served\": 1,\n      \"endpoints\": [\n        \"POST /price\"\n      ],\n      \"description\""
+    },
+    {
+      "name": "telegraph_find_miners",
+      "arguments": {
+        "search": "slowdays"
+      },
+      "isError": false,
+      "excerpt": "{\n  \"count\": 1,\n  \"miners\": [\n    {\n      \"id\": \"7188\",\n      \"slug\": \"slowdays-free-market-data\",\n      \"name\": \"Slowdays Free Market Data (ASX & US equities, USD FX)\",\n      \"intents\": [\n        \"STOCK_PRICE_ASX_EQUITY\",\n        \"STOCK_PRICE_US_EQUITY\",\n        \"FX_NOW_EUR\",\n        \"FX_NOW_CAD\",\n        \"FX_NOW_SEK\"\n      ],\n      \"description\": \"Free, zero-key market data. Current ASX share pr"
+    },
+    {
+      "name": "telegraph_account",
+      "arguments": {},
+      "isError": false,
+      "excerpt": "{\n  \"mode\": \"Anjoman account, through an API key\",\n  \"balance\": {\n    \"spendable_usd\": \"0\",\n    \"total_usd\": \"0\",\n    \"not_yet_charged_usd\": \"0\",\n    \"withdrawal_requested\": null\n  },\n  \"spend_limit_per_message_usd\": \"none (the balance is the limit)\",\n  \"totals\": {\n    \"asks\": 4,\n    \"cost_usd\": 0.04,\n    \"not_yet_priced\": 0,\n    \"need_attention\": 0\n  },\n  \"totals_cover\": \"Asks through the Telegra"
+    },
+    {
+      "name": "telegraph_ask_miner",
+      "arguments": {
+        "miner": "slowdays-free-market-data",
+        "question": "What is the current share price of BHP (ASX:BHP) in Australian dollars?",
+        "intent": "STOCK_PRICE_ASX_EQUITY",
+        "params": {
+          "ticker": "BHP"
+        }
+      },
+      "isError": false,
+      "excerpt": "{\n  \"answer\": {\n    \"price_aud\": 58.66\n  },\n  \"intent\": \"STOCK_PRICE_ASX_EQUITY\",\n  \"miner\": \"Slowdays Free Market Data (ASX & US equities, USD FX) (id 7188)\",\n  \"result_shape\": \"intent\",\n  \"field_status\": {\n    \"price_aud\": \"ok\"\n  },\n  \"cost_usd\": 0.01,\n  \"payments\": [\n    {\n      \"miner\": \"slowdays-free-market-data\",\n      \"intent\": \"STOCK_PRICE_ASX_EQUITY\",\n      \"amount_uusdc\": 10000,\n      \"r"
+    }
+  ],
+  "package": "@telegraphprotocol/telegraph-protocol-mcp@2.4.4",
+  "node": "v22.21.1",
+  "startedAt": "2026-12-26T11:41:51.051Z"
+}

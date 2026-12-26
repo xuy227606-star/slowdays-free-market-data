@@ -1,0 +1,229 @@
+{
+ "generated_at": "2026-12-26T11:45:00Z",
+ "purpose": "Direct telegraph_ask_miner calls to our own Telegraph S2 miner #7188 (slowdays-free-market-data) after activation, to verify end-to-end routing to the Cloudflare Worker and capture job/x402 receipts.",
+ "mode": "zero real money: Anjoman API key (value not included) + Solana Devnet USDC via x402 (X402_PAYMENT_MODE=solana); package @telegraphprotocol/telegraph-protocol-mcp@2.4.4, node v22.21.1",
+ "miner": {
+  "registration_id": 7188,
+  "slug": "slowdays-free-market-data",
+  "miner_address": "0xa13e1716645324df8068110bbc473bfc57912b14",
+  "activation_status": "active",
+  "activated_at": "2026-12-26T11:17:56Z",
+  "yaml_url": "https://slowdays-free-market-data.ethenxuy.workers.dev/miner.yaml",
+  "yaml_hash": "fa9780e312a972290e3dc3e9cea2ed61e78a92b14b6280f679236b2a8e4816f3",
+  "supported_intents": {
+   "STOCK_PRICE_ASX_EQUITY": "approved (graded 5/5)",
+   "STOCK_PRICE_US_EQUITY": "approved (graded 3/3)",
+   "FX_NOW_EUR": "approved (graded 1/1)",
+   "FX_NOW_CAD": "approved (liveness_only 1/1)",
+   "FX_NOW_SEK": "approved (graded 1/1)"
+  },
+  "devnode_snapshot": "live-evidence/devnode-miner-7188-active-20261226T1143Z.json"
+ },
+ "direct_asks": [
+  {
+   "label": "ask-7188-asx-BHP",
+   "session_log": "session-20261226-05-ask-miner-7188-asx-BHP.jsonl",
+   "question": "What is the current share price of BHP (ASX:BHP) in Australian dollars?",
+   "intent": "STOCK_PRICE_ASX_EQUITY",
+   "params": {
+    "ticker": "BHP"
+   },
+   "answer": {
+    "price_aud": 58.66
+   },
+   "field_status": {
+    "price_aud": "ok"
+   },
+   "miner": "Slowdays Free Market Data (ASX & US equities, USD FX) (id 7188)",
+   "cost_usd": 0.01,
+   "receipt": {
+    "receipt_hash": "0x41de91722cdd6baadb4e09478ec568ed382958843f8ca348d06adaba71b5b84b",
+    "rail": "x402",
+    "payer": "FxUnLGgHH5SCfyrewfrQqcLh3YgJh7bbpUadD51wt58D",
+    "miner": "7188",
+    "intent": "STOCK_PRICE_ASX_EQUITY",
+    "amount_uusdc": "10000",
+    "epoch_id": 0,
+    "settlement": "onchain",
+    "chain": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+    "tx_hash": "3gSyT9rgd7StifNKKD2h4wxZBcY55iB3NCzdubKdbdL9QLxPyGT4rNV3frW7jBpvQKz9GKd4MgWkEhhuZbcCQevm",
+    "timestamp": 1798285331
+   },
+   "raw_result": {
+    "as_of": "2026-12-26T11:42:11Z",
+    "change_percent": 1.47,
+    "currency": "AUD",
+    "delayed": true,
+    "exchange": "ASX",
+    "name": "BHP Group Limited",
+    "ok": true,
+    "previous_close": 57.81,
+    "price_aud": 58.66,
+    "quote_time": "2026-12-24T03:10:04Z",
+    "source": "Yahoo Finance chart API (query1.finance.yahoo.com, delayed quote)",
+    "symbol": "BHP.AX",
+    "ticker": "BHP",
+    "timezone": "Australia/Sydney"
+   },
+   "cloudflare_worker_invocation": {
+    "bucket_utc": "2026-12-26T11:42:11Z",
+    "requests": 1,
+    "errors": 0,
+    "subrequests": 1,
+    "source": "Cloudflare Workers Analytics (workersInvocationsAdaptive, scriptName=slowdays-free-market-data)"
+   }
+  },
+  {
+   "label": "ask-7188-fx-EUR",
+   "session_log": "session-20261226-06-ask-miner-7188-fx-EUR.jsonl",
+   "question": "What is the USD to EUR exchange rate right now?",
+   "intent": "FX_NOW_EUR",
+   "params": {
+    "currency": "EUR"
+   },
+   "answer": {
+    "rate": 0.934596
+   },
+   "field_status": {
+    "rate": "ok"
+   },
+   "miner": "Slowdays Free Market Data (ASX & US equities, USD FX) (id 7188)",
+   "cost_usd": 0.01,
+   "receipt": {
+    "receipt_hash": "0x92157335099eb50d466f280019acb78ac832a029e41b6a5de65580c5401d3ef8",
+    "rail": "x402",
+    "payer": "FxUnLGgHH5SCfyrewfrQqcLh3YgJh7bbpUadD51wt58D",
+    "miner": "7188",
+    "intent": "FX_NOW_EUR",
+    "amount_uusdc": "10000",
+    "epoch_id": 0,
+    "settlement": "onchain",
+    "chain": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+    "tx_hash": "JCy5Yx6gz6NgQG2Ui6BsApT8iQZJxVPMboSAoZFrvAa3pVZvjD1obD6cnMTCz1K5k1bKqZgBzGyHM8APN389XCi",
+    "timestamp": 1798285359
+   },
+   "raw_result": {
+    "as_of": "2026-12-26T00:02:31Z",
+    "base": "USD",
+    "currency": "EUR",
+    "next_update": "Sun, 27 Dec 2026 00:21:01 +0000",
+    "note": "rate = units of the currency per one US dollar (USD/{currency})",
+    "ok": true,
+    "provider": "https://www.exchangerate-api.com",
+    "rate": 0.934596,
+    "rate_date": "Sat, 26 Dec 2026 00:02:31 +0000",
+    "source": "open.er-api.com v6 USD reference rates (daily mid-market)"
+   },
+   "cloudflare_worker_invocation": {
+    "bucket_utc": "2026-12-26T11:42:38Z",
+    "requests": 1,
+    "errors": 0,
+    "subrequests": 1,
+    "source": "Cloudflare Workers Analytics (workersInvocationsAdaptive, scriptName=slowdays-free-market-data)"
+   }
+  }
+ ],
+ "worker_output_crosscheck": {
+  "note": "2 minutes before the asks, a direct GET of the live Worker returned the same values and field names (ok, ticker/symbol, price_aud, change_percent, quote_time, as_of, delayed, source, timezone) that came back inside the Telegraph raw_result — distinctive to our Worker.",
+  "at_2026-12-26T11:41:34Z_asx_BHP": {
+   "price_aud": 58.66,
+   "quote_time": "2026-12-24T03:10:04Z",
+   "change_percent": 1.47,
+   "previous_close": 57.81
+  },
+  "at_2026-12-26T11:41:35Z_fx_EUR": {
+   "rate": 0.934596,
+   "rate_date": "Sat, 26 Dec 2026 00:02:31 +0000"
+  },
+  "analytics_file": "cf-analytics-20261226-after-direct-asks.json"
+ },
+ "solana_devnet_settlement": {
+  "rpc": "https://api.devnet.solana.com",
+  "mint": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU (Solana Devnet USDC)",
+  "payer": "FxUnLGgHH5SCfyrewfrQqcLh3YgJh7bbpUadD51wt58D",
+  "transactions": [
+   {
+    "for": "ASX BHP",
+    "signature": "3gSyT9rgd7StifNKKD2h4wxZBcY55iB3NCzdubKdbdL9QLxPyGT4rNV3frW7jBpvQKz9GKd4MgWkEhhuZbcCQevm",
+    "slot": 537294551,
+    "blockTime": 1798285330,
+    "err": null,
+    "uusdc": "10000 (0.01 USDC)",
+    "payer_balance": "19.96 -> 19.95"
+   },
+   {
+    "for": "FX EUR",
+    "signature": "JCy5Yx6gz6NgQG2Ui6BsApT8iQZJxVPMboSAoZFrvAa3pVZvjD1obD6cnMTCz1K5k1bKqZgBzGyHM8APN389XCi",
+    "slot": 537294662,
+    "blockTime": 1798285357,
+    "err": null,
+    "uusdc": "10000 (0.01 USDC)",
+    "payer_balance": "19.95 -> 19.94"
+   }
+  ],
+  "wallet_balance_after": "19.94 USDC (devnet)"
+ },
+ "ranking_snapshot_2026-12-26T11:43Z_free_find_miners": {
+  "session_log": "session-20261226-07-rank-fx-sek.jsonl",
+  "note": "telegraph_find_miners with limit=100 per intent (free). miner 7188 is active and listed in all 5; ranked only where it has a score yet.",
+  "STOCK_PRICE_ASX_EQUITY": {
+   "count": 6,
+   "7188_rank": 4,
+   "7188_score": 1.0
+  },
+  "STOCK_PRICE_US_EQUITY": {
+   "count": 41,
+   "7188_rank": null,
+   "7188_score": null
+  },
+  "FX_NOW_EUR": {
+   "count": 51,
+   "7188_rank": null,
+   "7188_score": null
+  },
+  "FX_NOW_CAD": {
+   "count": 50,
+   "7188_rank": null,
+   "7188_score": null
+  },
+  "FX_NOW_SEK": {
+   "count": 50,
+   "7188_rank": 27,
+   "7188_score": 0.9
+  }
+ },
+ "account_after": {
+  "spent_today_usd_reported_by_mcp": "0.06",
+  "asks_totals_from_api": "4 asks / $0.04 (API totals lagged behind the two new asks)",
+  "escrow_balance_usd": "0"
+ },
+ "files": {
+  "full_transcripts_dir": "mcp-evidence/",
+  "session_05": [
+   "session-20261226-05-ask-miner-7188-asx-BHP.jsonl",
+   "session-20261226-05-find-miners-asx.jsonl",
+   "session-20261226-05-find-miners-slowdays.jsonl",
+   "session-20261226-05-account-before.jsonl",
+   "session-20261226-05-summary.json",
+   "session-20261226-05-tools-list.json",
+   "session-20261226-05-stderr.log"
+  ],
+  "session_06": [
+   "session-20261226-06-ask-miner-7188-fx-EUR.jsonl",
+   "session-20261226-06-find-miners-fx-eur.jsonl",
+   "session-20261226-06-account-after.jsonl",
+   "session-20261226-06-summary.json",
+   "session-20261226-06-tools-list.json",
+   "session-20261226-06-stderr.log"
+  ],
+  "session_07": [
+   "session-20261226-07-rank-asx.jsonl",
+   "session-20261226-07-rank-fx-sek.jsonl",
+   "session-20261226-07-summary.json"
+  ],
+  "cloudflare_analytics": [
+   "cf-analytics-20261226.json",
+   "cf-analytics-20261226-after-direct-asks.json"
+  ]
+ }
+}

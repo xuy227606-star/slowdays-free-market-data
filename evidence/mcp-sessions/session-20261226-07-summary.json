@@ -1,0 +1,69 @@
+{
+  "server": {
+    "name": "telegraph",
+    "title": "Telegraph Protocol",
+    "version": "2.4.4",
+    "websiteUrl": "https://anjoman.ai"
+  },
+  "protocolVersion": "2025-06-18",
+  "tools": [
+    "telegraph_ask",
+    "telegraph_ask_miner",
+    "telegraph_find_intents",
+    "telegraph_intent",
+    "telegraph_find_miners",
+    "telegraph_ranking",
+    "telegraph_account",
+    "telegraph_docs"
+  ],
+  "calls": [
+    {
+      "name": "telegraph_find_miners",
+      "arguments": {
+        "intent": "STOCK_PRICE_ASX_EQUITY",
+        "limit": 100
+      },
+      "isError": false,
+      "excerpt": "{\n  \"intent\": \"STOCK_PRICE_ASX_EQUITY\",\n  \"count\": 6,\n  \"miners\": [\n    {\n      \"id\": \"7043\",\n      \"slug\": \"asx-share-price\",\n      \"name\": \"ASX Share Price (exchange quote, Yahoo cross-check) by AdversarialEval\",\n      \"status\": \"active\",\n      \"price_usd\": 0.01,\n      \"rank\": 1,\n      \"score\": 1,\n      \"requests_served\": 1,\n      \"endpoints\": [\n        \"POST /price\"\n      ],\n      \"description\""
+    },
+    {
+      "name": "telegraph_find_miners",
+      "arguments": {
+        "intent": "STOCK_PRICE_US_EQUITY",
+        "limit": 100
+      },
+      "isError": false,
+      "excerpt": "{\n  \"intent\": \"STOCK_PRICE_US_EQUITY\",\n  \"count\": 41,\n  \"miners\": [\n    {\n      \"id\": \"6407\",\n      \"slug\": \"agbe-stock-cnbc\",\n      \"name\": \"Agbe US Stock Price (CNBC)\",\n      \"status\": \"active\",\n      \"price_usd\": 0.01,\n      \"rank\": 2,\n      \"score\": 1,\n      \"requests_served\": 3,\n      \"endpoints\": [\n        \"GET /quote\"\n      ],\n      \"description\": \"Current US equity share price in US dollar"
+    },
+    {
+      "name": "telegraph_find_miners",
+      "arguments": {
+        "intent": "FX_NOW_EUR",
+        "limit": 100
+      },
+      "isError": false,
+      "excerpt": "{\n  \"intent\": \"FX_NOW_EUR\",\n  \"count\": 51,\n  \"miners\": [\n    {\n      \"id\": \"6901\",\n      \"slug\": \"asuraproof-fx-eur\",\n      \"name\": \"AsuraProof Institutional USD/EUR Mid-Market Oracle\",\n      \"status\": \"active\",\n      \"price_usd\": 0.01,\n      \"rank\": 5,\n      \"score\": 1,\n      \"requests_served\": 1,\n      \"endpoints\": [\n        \"GET /fx-eur\"\n      ],\n      \"description\": \"Reports live and dated ins"
+    },
+    {
+      "name": "telegraph_find_miners",
+      "arguments": {
+        "intent": "FX_NOW_CAD",
+        "limit": 100
+      },
+      "isError": false,
+      "excerpt": "{\n  \"intent\": \"FX_NOW_CAD\",\n  \"count\": 50,\n  \"miners\": [\n    {\n      \"id\": \"6687\",\n      \"slug\": \"quantedge-fx-cad\",\n      \"name\": \"QuantEdge USD/CAD Mid-Market FX Oracle\",\n      \"status\": \"active\",\n      \"price_usd\": 0.01,\n      \"rank\": 8,\n      \"score\": 0.99,\n      \"requests_served\": 4,\n      \"endpoints\": [\n        \"GET /telegraph/fx-rate\"\n      ],\n      \"description\": \"Live institutional USD/CA"
+    },
+    {
+      "name": "telegraph_find_miners",
+      "arguments": {
+        "intent": "FX_NOW_SEK",
+        "limit": 100
+      },
+      "isError": false,
+      "excerpt": "{\n  \"intent\": \"FX_NOW_SEK\",\n  \"count\": 50,\n  \"miners\": [\n    {\n      \"id\": \"6255\",\n      \"slug\": \"a1-preflight\",\n      \"name\": \"PREFLIGHT Infrastructure Signals\",\n      \"status\": \"active\",\n      \"price_usd\": 0.01,\n      \"rank\": 1,\n      \"score\": 1,\n      \"requests_served\": 7910,\n      \"endpoints\": [\n        \"GET /ssl-check\",\n        \"GET /url-scan\",\n        \"GET /gas-price\",\n        \"GET /wallet-b"
+    }
+  ],
+  "package": "@telegraphprotocol/telegraph-protocol-mcp@2.4.4",
+  "node": "v22.21.1",
+  "startedAt": "2026-12-26T11:43:22.553Z"
+}

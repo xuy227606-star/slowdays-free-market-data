@@ -1,0 +1,15 @@
+{
+  "name": "slowdays-free-market-data",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Free, key-less Cloudflare Worker answering five canonical Telegraph Protocol market-data intents (ASX/US equity prices and USD reference FX rates) from public delayed sources.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node test/local-test.mjs",
+    "validate-yaml": "python3 test/validate_yaml.py"
+  }
+}

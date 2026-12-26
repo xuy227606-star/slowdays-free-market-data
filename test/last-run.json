@@ -1,0 +1,414 @@
+{
+  "ran_at": "2026-12-26T12:54:45.242Z",
+  "finished_at": "2026-12-26T12:54:46.938Z",
+  "node": "v22.21.1",
+  "total": 29,
+  "passed": 29,
+  "failed": 0,
+  "live": {
+    "asx": {
+      "BHP": {
+        "price_aud": 58.66,
+        "quote_time": "2026-12-24T03:10:04Z",
+        "name": "BHP Group Limited",
+        "exchange": "ASX",
+        "status": 200
+      },
+      "CBA": {
+        "price_aud": 161.1,
+        "quote_time": "2026-12-24T03:11:55Z",
+        "name": "Commonwealth Bank of Australia",
+        "exchange": "ASX",
+        "status": 200
+      },
+      "CSL": {
+        "price_aud": 199.85,
+        "quote_time": "2026-12-24T03:16:22Z",
+        "name": "CSL Limited",
+        "exchange": "ASX",
+        "status": 200
+      },
+      "NAB": {
+        "price_aud": 35.87,
+        "quote_time": "2026-12-24T03:10:02Z",
+        "name": "National Australia Bank Limited",
+        "exchange": "ASX",
+        "status": 200
+      },
+      "WBC": {
+        "price_aud": 33.9,
+        "quote_time": "2026-12-24T03:10:03Z",
+        "name": "Westpac Banking Corporation",
+        "exchange": "ASX",
+        "status": 200
+      }
+    },
+    "us": {
+      "AAPL": {
+        "price_usd": 345.67,
+        "quote_time": "2026-12-24T18:00:01Z",
+        "exchange": "NasdaqGS",
+        "status": 200
+      },
+      "MSFT": {
+        "price_usd": 466.63,
+        "quote_time": "2026-12-24T18:00:01Z",
+        "exchange": "NasdaqGS",
+        "status": 200
+      },
+      "GOOGL": {
+        "price_usd": 292.91,
+        "quote_time": "2026-12-24T18:00:01Z",
+        "exchange": "NasdaqGS",
+        "status": 200
+      },
+      "AMZN": {
+        "price_usd": 274.21,
+        "quote_time": "2026-12-24T18:00:01Z",
+        "exchange": "NasdaqGS",
+        "status": 200
+      },
+      "NVDA": {
+        "price_usd": 141.83,
+        "quote_time": "2026-12-24T18:00:00Z",
+        "exchange": "NasdaqGS",
+        "status": 200
+      }
+    },
+    "fx": {
+      "EUR": {
+        "rate": 0.934596,
+        "rate_date": "Sat, 26 Dec 2026 00:02:31 +0000",
+        "as_of": "2026-12-26T00:02:31Z",
+        "provider": "https://www.exchangerate-api.com"
+      },
+      "CAD": {
+        "rate": 1.434862,
+        "rate_date": "Sat, 26 Dec 2026 00:02:31 +0000",
+        "as_of": "2026-12-26T00:02:31Z",
+        "provider": "https://www.exchangerate-api.com"
+      },
+      "SEK": {
+        "rate": 10.496874,
+        "rate_date": "Sat, 26 Dec 2026 00:02:31 +0000",
+        "as_of": "2026-12-26T00:02:31Z",
+        "provider": "https://www.exchangerate-api.com"
+      }
+    }
+  },
+  "results": [
+    {
+      "name": "GET /health returns ok + service + 5 intents",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "service": "slowdays-free-market-data",
+        "intents": [
+          "STOCK_PRICE_ASX_EQUITY",
+          "STOCK_PRICE_US_EQUITY",
+          "FX_NOW_EUR",
+          "FX_NOW_CAD",
+          "FX_NOW_SEK"
+        ]
+      }
+    },
+    {
+      "name": "ASX BHP -> price_aud",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "price_aud": 58.66,
+        "currency": "AUD",
+        "quote_time": "2026-12-24T03:10:04Z",
+        "as_of": "2026-12-26T12:54:45Z",
+        "source": "Yahoo Finance chart API (query1.finance.yahoo.com, delayed quote)",
+        "ms": 118
+      }
+    },
+    {
+      "name": "ASX CBA -> price_aud",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "price_aud": 161.1,
+        "currency": "AUD",
+        "quote_time": "2026-12-24T03:11:55Z",
+        "as_of": "2026-12-26T12:54:45Z",
+        "source": "Yahoo Finance chart API (query1.finance.yahoo.com, delayed quote)",
+        "ms": 42
+      }
+    },
+    {
+      "name": "ASX CSL -> price_aud",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "price_aud": 199.85,
+        "currency": "AUD",
+        "quote_time": "2026-12-24T03:16:22Z",
+        "as_of": "2026-12-26T12:54:45Z",
+        "source": "Yahoo Finance chart API (query1.finance.yahoo.com, delayed quote)",
+        "ms": 42
+      }
+    },
+    {
+      "name": "ASX NAB -> price_aud",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "price_aud": 35.87,
+        "currency": "AUD",
+        "quote_time": "2026-12-24T03:10:02Z",
+        "as_of": "2026-12-26T12:54:45Z",
+        "source": "Yahoo Finance chart API (query1.finance.yahoo.com, delayed quote)",
+        "ms": 41
+      }
+    },
+    {
+      "name": "ASX WBC -> price_aud",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "price_aud": 33.9,
+        "currency": "AUD",
+        "quote_time": "2026-12-24T03:10:03Z",
+        "as_of": "2026-12-26T12:54:45Z",
+        "source": "Yahoo Finance chart API (query1.finance.yahoo.com, delayed quote)",
+        "ms": 43
+      }
+    },
+    {
+      "name": "US AAPL -> price_usd",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "price_usd": 345.67,
+        "currency": "USD",
+        "quote_time": "2026-12-24T18:00:01Z",
+        "ms": 43
+      }
+    },
+    {
+      "name": "US MSFT -> price_usd",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "price_usd": 466.63,
+        "currency": "USD",
+        "quote_time": "2026-12-24T18:00:01Z",
+        "ms": 51
+      }
+    },
+    {
+      "name": "US GOOGL -> price_usd",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "price_usd": 292.91,
+        "currency": "USD",
+        "quote_time": "2026-12-24T18:00:01Z",
+        "ms": 49
+      }
+    },
+    {
+      "name": "US AMZN -> price_usd",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "price_usd": 274.21,
+        "currency": "USD",
+        "quote_time": "2026-12-24T18:00:01Z",
+        "ms": 41
+      }
+    },
+    {
+      "name": "US NVDA -> price_usd",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "price_usd": 141.83,
+        "currency": "USD",
+        "quote_time": "2026-12-24T18:00:00Z",
+        "ms": 49
+      }
+    },
+    {
+      "name": "FX USD/EUR -> rate",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "rate": 0.934596,
+        "rate_date": "Sat, 26 Dec 2026 00:02:31 +0000",
+        "as_of": "2026-12-26T00:02:31Z",
+        "source": "open.er-api.com v6 USD reference rates (daily mid-market)",
+        "cross_check": "0.045% vs ECB 0.93502",
+        "ms": 459
+      }
+    },
+    {
+      "name": "FX USD/CAD -> rate",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "rate": 1.434862,
+        "rate_date": "Sat, 26 Dec 2026 00:02:31 +0000",
+        "as_of": "2026-12-26T00:02:31Z",
+        "source": "open.er-api.com v6 USD reference rates (daily mid-market)",
+        "cross_check": "0.107% vs ECB 1.4364",
+        "ms": 0
+      }
+    },
+    {
+      "name": "FX USD/SEK -> rate",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "rate": 10.496874,
+        "rate_date": "Sat, 26 Dec 2026 00:02:31 +0000",
+        "as_of": "2026-12-26T00:02:31Z",
+        "source": "open.er-api.com v6 USD reference rates (daily mid-market)",
+        "cross_check": "0.103% vs ECB 10.5077",
+        "ms": 0
+      }
+    },
+    {
+      "name": "GET /asx/price (no ticker) -> 400 missing_ticker",
+      "ok": true,
+      "detail": {
+        "status": 400,
+        "error": "missing_ticker",
+        "message": "Query parameter ticker is required, e.g. ticker=BHP"
+      }
+    },
+    {
+      "name": "GET /us/price (no ticker) -> 400 missing_ticker",
+      "ok": true,
+      "detail": {
+        "status": 400,
+        "error": "missing_ticker",
+        "message": "Query parameter ticker is required, e.g. ticker=AAPL"
+      }
+    },
+    {
+      "name": "GET /asx/price?ticker=BHP%3BDROP%20TABLE -> 400 invalid_ticker",
+      "ok": true,
+      "detail": {
+        "status": 400,
+        "error": "invalid_ticker",
+        "message": "Invalid ASX ticker code. Use 1-10 characters (letters, digits or hyphen), e.g. BHP."
+      }
+    },
+    {
+      "name": "GET /us/price?ticker=..%2F..%2Fetc -> 400 invalid_ticker",
+      "ok": true,
+      "detail": {
+        "status": 400,
+        "error": "invalid_ticker",
+        "message": "Invalid US ticker symbol. Use 1-10 characters (letters, digits, dot or hyphen), e.g. AAPL."
+      }
+    },
+    {
+      "name": "GET /fx/rate (no currency) -> 400 missing_currency",
+      "ok": true,
+      "detail": {
+        "status": 400,
+        "error": "missing_currency",
+        "message": "Query parameter currency is required (EUR, CAD or SEK)"
+      }
+    },
+    {
+      "name": "GET /fx/rate?currency=XYZ -> 400 unsupported_currency",
+      "ok": true,
+      "detail": {
+        "status": 400,
+        "error": "unsupported_currency",
+        "message": "Currency XYZ is not served by this miner"
+      }
+    },
+    {
+      "name": "GET /nope -> 404 route_not_found",
+      "ok": true,
+      "detail": {
+        "status": 404,
+        "error": "route_not_found",
+        "message": "No endpoint at /nope"
+      }
+    },
+    {
+      "name": "POST /asx/price -> 405 method_not_allowed",
+      "ok": true,
+      "detail": {
+        "status": 405,
+        "error": "method_not_allowed",
+        "message": "Only GET is supported"
+      }
+    },
+    {
+      "name": "GET /asx/price?ticker=ZZQX (nonexistent) -> 404 ticker_not_found",
+      "ok": true,
+      "detail": {
+        "status": 404,
+        "error": "ticker_not_found",
+        "message": "No quote found for symbol ZZQX.AX"
+      }
+    },
+    {
+      "name": "GET /asx/price?ticker=CBA.AX normalises to ticker=CBA",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "ticker": "CBA",
+        "price_aud": 161.1
+      }
+    },
+    {
+      "name": "FX cache: 1st call miss, 2nd call hit with identical payload",
+      "ok": true,
+      "detail": {
+        "first": "miss",
+        "second": "hit",
+        "ms1": 151,
+        "ms2": 0
+      }
+    },
+    {
+      "name": "US quote cache: 1st call miss, 2nd call hit with identical payload",
+      "ok": true,
+      "detail": {
+        "first": "miss",
+        "second": "hit"
+      }
+    },
+    {
+      "name": "fixture: Yahoo 'Not Found' payload -> MinerError 404 ticker_not_found",
+      "ok": true,
+      "detail": {
+        "status": 404,
+        "code": "ticker_not_found"
+      }
+    },
+    {
+      "name": "fixture: FX falls back to api.frankfurter.dev when open.er-api.com is down",
+      "ok": true,
+      "detail": {
+        "provider": "api.frankfurter.dev (ECB)",
+        "rate_date": "2026-12-24",
+        "attempts": [
+          "open.er-api.com: HTTP 503"
+        ]
+      }
+    },
+    {
+      "name": "fixture: upstream unreachable -> 502 upstream_unavailable",
+      "ok": true,
+      "detail": {
+        "status": 502,
+        "error": "upstream_unavailable",
+        "attempts": [
+          "query1.finance.yahoo.com: network disabled",
+          "query2.finance.yahoo.com: network disabled"
+        ]
+      }
+    }
+  ]
+}

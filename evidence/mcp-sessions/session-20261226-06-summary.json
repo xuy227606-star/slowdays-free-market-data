@@ -1,0 +1,51 @@
+{
+  "server": {
+    "name": "telegraph",
+    "title": "Telegraph Protocol",
+    "version": "2.4.4",
+    "websiteUrl": "https://anjoman.ai"
+  },
+  "protocolVersion": "2025-06-18",
+  "tools": [
+    "telegraph_ask",
+    "telegraph_ask_miner",
+    "telegraph_find_intents",
+    "telegraph_intent",
+    "telegraph_find_miners",
+    "telegraph_ranking",
+    "telegraph_account",
+    "telegraph_docs"
+  ],
+  "calls": [
+    {
+      "name": "telegraph_find_miners",
+      "arguments": {
+        "intent": "FX_NOW_EUR"
+      },
+      "isError": false,
+      "excerpt": "{\n  \"intent\": \"FX_NOW_EUR\",\n  \"count\": 51,\n  \"miners\": [\n    {\n      \"id\": \"6901\",\n      \"slug\": \"asuraproof-fx-eur\",\n      \"name\": \"AsuraProof Institutional USD/EUR Mid-Market Oracle\",\n      \"status\": \"active\",\n      \"price_usd\": 0.01,\n      \"rank\": 5,\n      \"score\": 1,\n      \"requests_served\": 1,\n      \"endpoints\": [\n        \"GET /fx-eur\"\n      ],\n      \"description\": \"Reports live and dated ins"
+    },
+    {
+      "name": "telegraph_ask_miner",
+      "arguments": {
+        "miner": "slowdays-free-market-data",
+        "question": "What is the USD to EUR exchange rate right now?",
+        "intent": "FX_NOW_EUR",
+        "params": {
+          "currency": "EUR"
+        }
+      },
+      "isError": false,
+      "excerpt": "{\n  \"answer\": {\n    \"rate\": 0.934596\n  },\n  \"intent\": \"FX_NOW_EUR\",\n  \"miner\": \"Slowdays Free Market Data (ASX & US equities, USD FX) (id 7188)\",\n  \"result_shape\": \"intent\",\n  \"field_status\": {\n    \"rate\": \"ok\"\n  },\n  \"cost_usd\": 0.01,\n  \"payments\": [\n    {\n      \"miner\": \"slowdays-free-market-data\",\n      \"intent\": \"FX_NOW_EUR\",\n      \"amount_uusdc\": 10000,\n      \"receipt_hash\": \"0x92157335099eb5"
+    },
+    {
+      "name": "telegraph_account",
+      "arguments": {},
+      "isError": false,
+      "excerpt": "{\n  \"mode\": \"Anjoman account, through an API key\",\n  \"balance\": {\n    \"spendable_usd\": \"0\",\n    \"total_usd\": \"0\",\n    \"not_yet_charged_usd\": \"0\",\n    \"withdrawal_requested\": null\n  },\n  \"spend_limit_per_message_usd\": \"none (the balance is the limit)\",\n  \"totals\": {\n    \"asks\": 4,\n    \"cost_usd\": 0.04,\n    \"not_yet_priced\": 0,\n    \"need_attention\": 0\n  },\n  \"totals_cover\": \"Asks through the Telegra"
+    }
+  ],
+  "package": "@telegraphprotocol/telegraph-protocol-mcp@2.4.4",
+  "node": "v22.21.1",
+  "startedAt": "2026-12-26T11:42:30.294Z"
+}

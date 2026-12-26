@@ -1,0 +1,57 @@
+{
+ "data": {
+  "viewer": {
+   "accounts": [
+    {
+     "workersInvocationsAdaptive": [
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T11:41:34Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 2,
+        "subrequests": 2
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T11:41:35Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T11:42:11Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 1
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T11:42:38Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 1
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "errors": null
+}

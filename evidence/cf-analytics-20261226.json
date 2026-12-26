@@ -1,0 +1,761 @@
+{
+ "data": {
+  "viewer": {
+   "accounts": [
+    {
+     "workersInvocationsAdaptive": [
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T03:04:15Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T03:04:19Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T03:05:15Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T03:05:50Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T03:06:33Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T03:06:43Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T03:06:48Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T03:07:22Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T03:07:25Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T03:07:30Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T03:07:32Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T03:20:05Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T03:21:01Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 3
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T03:21:37Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 1
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T03:21:45Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 1
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T03:21:46Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 3
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T03:21:47Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 1
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T03:26:47Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 2,
+        "subrequests": 1
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T03:26:48Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 2
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T03:26:49Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 2
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T03:37:58Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 2,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T03:39:18Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T03:44:32Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 10,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T03:44:33Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 4,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T03:44:34Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T03:45:03Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 2,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T03:46:34Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T03:46:37Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T03:47:55Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T03:48:29Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T03:50:58Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T03:50:59Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T03:51:04Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T04:45:13Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T04:45:15Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T04:45:17Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T04:45:25Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T04:47:50Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 2,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T04:47:51Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T04:47:55Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T04:48:03Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T04:52:10Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 2,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T04:52:15Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 3,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T04:52:23Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T04:58:36Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T04:58:37Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T05:02:22Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 2,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T05:14:17Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T05:14:18Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 2,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T05:14:20Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T05:34:06Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T05:34:20Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 2,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T05:45:33Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T06:37:19Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 1
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T07:52:50Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T07:53:17Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T08:46:10Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 2,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T08:46:32Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 2,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T09:42:22Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 1
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T11:18:38Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 1
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T11:22:02Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 1
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T11:22:04Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 1
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T11:22:05Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 1
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T11:22:25Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 1
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T11:22:28Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 1
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T11:41:34Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 2,
+        "subrequests": 2
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T11:41:35Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 0
+       }
+      },
+      {
+       "dimensions": {
+        "datetime": "2026-12-26T11:42:11Z",
+        "scriptName": "slowdays-free-market-data"
+       },
+       "sum": {
+        "errors": 0,
+        "requests": 1,
+        "subrequests": 1
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "errors": null
+}

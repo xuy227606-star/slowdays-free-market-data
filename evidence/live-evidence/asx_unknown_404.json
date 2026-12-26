@@ -1,0 +1,1 @@
+{"ok":false,"error":"ticker_not_found","message":"No quote found for symbol ZZQX.AX","attempts":["query1.finance.yahoo.com: HTTP 404","query2.finance.yahoo.com: HTTP 404"]}
