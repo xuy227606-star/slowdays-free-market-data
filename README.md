@@ -404,7 +404,7 @@ auth headers, no local paths. Transient HTTP headers (cf-ray/NEL tokens) were om
 | File | What it shows |
 |---|---|
 | [`evidence/direct-ask-7188-2026-12-26.md`](evidence/direct-ask-7188-2026-12-26.md) / `.json` | Structured record of the 2 direct `telegraph_ask_miner` calls: questions, params, answers, receipts, Solana Devnet settlement, cross-check, ranking snapshot |
-| [`evidence/cf-analytics-20261226-after-direct-asks.json`](evidence/cf-analytics-20261226-after-direct-asks.json) | Cloudflare Workers Analytics hourly buckets around the 2 direct asks (11:42:11Z / 11:42:38Z: 1 req / 0 err / 1 subrequest each) |
+| [`evidence/cf-analytics-20261226-after-direct-asks.json`](evidence/cf-analytics-20261226-after-direct-asks.json) | Cloudflare Workers Analytics per-minute buckets around the 2 direct asks (11:42:11Z / 11:42:38Z: 1 req / 0 err / 1 subrequest each) |
 | [`evidence/cf-analytics-20261226.json`](evidence/cf-analytics-20261226.json) | Wider Cloudflare Workers Analytics export for 2026-12-26 |
 | [`evidence/mcp-sessions/session-20261226-05-*`](evidence/mcp-sessions/) | MCP stdio transcripts: tools/list, `telegraph_find_miners`, `telegraph_account`, direct ask ASX BHP (request + result + receipt) |
 | [`evidence/mcp-sessions/session-20261226-06-*`](evidence/mcp-sessions/) | MCP stdio transcripts: direct ask FX EUR, `telegraph_find_miners` FX, account after |
