@@ -1,0 +1,75 @@
+{
+  "server": {
+    "name": "telegraph",
+    "title": "Telegraph Protocol",
+    "version": "2.4.4",
+    "websiteUrl": "https://anjoman.ai"
+  },
+  "protocolVersion": "2025-06-18",
+  "tools": [
+    "telegraph_ask",
+    "telegraph_ask_miner",
+    "telegraph_find_intents",
+    "telegraph_intent",
+    "telegraph_find_miners",
+    "telegraph_ranking",
+    "telegraph_account",
+    "telegraph_docs"
+  ],
+  "calls": [
+    {
+      "name": "telegraph_account",
+      "arguments": {},
+      "isError": false,
+      "excerpt": "{\n  \"mode\": \"Anjoman account, through an API key\",\n  \"balance\": {\n    \"spendable_usd\": \"0\",\n    \"total_usd\": \"0\",\n    \"not_yet_charged_usd\": \"0\",\n    \"withdrawal_requested\": null\n  },\n  \"spend_limit_per_message_usd\": \"none (the balance is the limit)\",\n  \"totals\": {\n    \"asks\": 4,\n    \"cost_usd\": 0.04,\n    \"not_yet_priced\": 0,\n    \"need_attention\": 0\n  },\n  \"totals_cover\": \"Asks through the Telegra"
+    },
+    {
+      "name": "telegraph_ask_miner",
+      "arguments": {
+        "miner": "slowdays-free-market-data",
+        "question": "What is the current share price of NAB (ASX:NAB) in Australian dollars?",
+        "intent": "STOCK_PRICE_ASX_EQUITY",
+        "params": {
+          "ticker": "NAB"
+        }
+      },
+      "isError": false,
+      "excerpt": "{\n  \"answer\": {\n    \"price_aud\": 35.87\n  },\n  \"intent\": \"STOCK_PRICE_ASX_EQUITY\",\n  \"miner\": \"Slowdays Free Market Data (ASX & US equities, USD FX) (id 7188)\",\n  \"result_shape\": \"intent\",\n  \"field_status\": {\n    \"price_aud\": \"ok\"\n  },\n  \"cost_usd\": 0.01,\n  \"payments\": [\n    {\n      \"miner\": \"slowdays-free-market-data\",\n      \"intent\": \"STOCK_PRICE_ASX_EQUITY\",\n      \"amount_uusdc\": 10000,\n      \"r"
+    },
+    {
+      "name": "telegraph_ask_miner",
+      "arguments": {
+        "miner": "slowdays-free-market-data",
+        "question": "What is the USD to CAD exchange rate right now?",
+        "intent": "FX_NOW_CAD",
+        "params": {
+          "currency": "CAD"
+        }
+      },
+      "isError": false,
+      "excerpt": "{\n  \"answer\": {\n    \"rate\": 1.434848\n  },\n  \"intent\": \"FX_NOW_CAD\",\n  \"miner\": \"Slowdays Free Market Data (ASX & US equities, USD FX) (id 7188)\",\n  \"result_shape\": \"intent\",\n  \"field_status\": {\n    \"rate\": \"ok\"\n  },\n  \"cost_usd\": 0.01,\n  \"payments\": [\n    {\n      \"miner\": \"slowdays-free-market-data\",\n      \"intent\": \"FX_NOW_CAD\",\n      \"amount_uusdc\": 10000,\n      \"receipt_hash\": \"0x660cd650129d85"
+    },
+    {
+      "name": "telegraph_ask_miner",
+      "arguments": {
+        "miner": "slowdays-free-market-data",
+        "question": "What is the current share price of AAPL in US dollars?",
+        "intent": "STOCK_PRICE_US_EQUITY",
+        "params": {
+          "ticker": "AAPL"
+        }
+      },
+      "isError": false,
+      "excerpt": "{\n  \"answer\": {\n    \"price_usd\": 345.67\n  },\n  \"intent\": \"STOCK_PRICE_US_EQUITY\",\n  \"miner\": \"Slowdays Free Market Data (ASX & US equities, USD FX) (id 7188)\",\n  \"result_shape\": \"intent\",\n  \"field_status\": {\n    \"price_usd\": \"ok\"\n  },\n  \"cost_usd\": 0.01,\n  \"payments\": [\n    {\n      \"miner\": \"slowdays-free-market-data\",\n      \"intent\": \"STOCK_PRICE_US_EQUITY\",\n      \"amount_uusdc\": 10000,\n      \"re"
+    },
+    {
+      "name": "telegraph_account",
+      "arguments": {},
+      "isError": false,
+      "excerpt": "{\n  \"mode\": \"Anjoman account, through an API key\",\n  \"balance\": {\n    \"spendable_usd\": \"0\",\n    \"total_usd\": \"0\",\n    \"not_yet_charged_usd\": \"0\",\n    \"withdrawal_requested\": null\n  },\n  \"spend_limit_per_message_usd\": \"none (the balance is the limit)\",\n  \"totals\": {\n    \"asks\": 4,\n    \"cost_usd\": 0.04,\n    \"not_yet_priced\": 0,\n    \"need_attention\": 0\n  },\n  \"totals_cover\": \"Asks through the Telegra"
+    }
+  ],
+  "package": "@telegraphprotocol/telegraph-protocol-mcp@2.4.4",
+  "node": "v22.21.1",
+  "startedAt": "2026-12-27T00:11:10.918Z"
+}

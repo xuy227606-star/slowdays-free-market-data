@@ -1,0 +1,51 @@
+{
+  "server": {
+    "name": "telegraph",
+    "title": "Telegraph Protocol",
+    "version": "2.4.4",
+    "websiteUrl": "https://anjoman.ai"
+  },
+  "protocolVersion": "2025-06-18",
+  "tools": [
+    "telegraph_ask",
+    "telegraph_ask_miner",
+    "telegraph_find_intents",
+    "telegraph_intent",
+    "telegraph_find_miners",
+    "telegraph_ranking",
+    "telegraph_account",
+    "telegraph_docs"
+  ],
+  "calls": [
+    {
+      "name": "telegraph_find_miners",
+      "arguments": {
+        "intent": "STOCK_PRICE_ASX_EQUITY",
+        "limit": 100
+      },
+      "isError": false,
+      "excerpt": "{\n  \"intent\": \"STOCK_PRICE_ASX_EQUITY\",\n  \"count\": 9,\n  \"miners\": [\n    {\n      \"id\": \"7043\",\n      \"slug\": \"asx-share-price\",\n      \"name\": \"ASX Share Price (exchange quote, Yahoo cross-check) by AdversarialEval\",\n      \"status\": \"active\",\n      \"price_usd\": 0.01,\n      \"rank\": 1,\n      \"score\": 1,\n      \"requests_served\": 2,\n      \"endpoints\": [\n        \"POST /price\"\n      ],\n      \"description\""
+    },
+    {
+      "name": "telegraph_find_miners",
+      "arguments": {
+        "intent": "FX_NOW_CAD",
+        "limit": 100
+      },
+      "isError": false,
+      "excerpt": "{\n  \"intent\": \"FX_NOW_CAD\",\n  \"count\": 52,\n  \"miners\": [\n    {\n      \"id\": \"6687\",\n      \"slug\": \"quantedge-fx-cad\",\n      \"name\": \"QuantEdge USD/CAD Mid-Market FX Oracle\",\n      \"status\": \"active\",\n      \"price_usd\": 0.01,\n      \"rank\": 8,\n      \"score\": 0.99,\n      \"requests_served\": 4,\n      \"endpoints\": [\n        \"GET /telegraph/fx-rate\"\n      ],\n      \"description\": \"Live institutional USD/CA"
+    },
+    {
+      "name": "telegraph_find_miners",
+      "arguments": {
+        "intent": "STOCK_PRICE_US_EQUITY",
+        "limit": 100
+      },
+      "isError": false,
+      "excerpt": "{\n  \"intent\": \"STOCK_PRICE_US_EQUITY\",\n  \"count\": 43,\n  \"miners\": [\n    {\n      \"id\": \"5409\",\n      \"slug\": \"finwire-stock-price\",\n      \"name\": \"FinWire Stock Price\",\n      \"status\": \"active\",\n      \"price_usd\": 0.01,\n      \"rank\": 1,\n      \"score\": 0.975,\n      \"requests_served\": 49,\n      \"endpoints\": [\n        \"GET /stock\"\n      ],\n      \"description\": \"Latest quote for a listed stock, read li"
+    }
+  ],
+  "package": "@telegraphprotocol/telegraph-protocol-mcp@2.4.4",
+  "node": "v22.21.1",
+  "startedAt": "2026-12-27T00:13:01.045Z"
+}

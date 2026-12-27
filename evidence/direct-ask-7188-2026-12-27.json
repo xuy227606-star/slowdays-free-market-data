@@ -1,0 +1,473 @@
+{
+  "generated_at": "2026-12-27T00:14:54Z",
+  "utc_date": "2026-12-27",
+  "purpose": "Cross-UTC-day direct telegraph_ask_miner calls (3 distinct inputs) to our own Telegraph S2 miner #7188 (slowdays-free-market-data), completing 5 distinct inputs across 2 UTC dates (2026-12-26 & 2026-12-27).",
+  "mode": "zero real money: Anjoman API key (value not included) + Solana Devnet USDC via x402 (X402_PAYMENT_MODE=solana); package @telegraphprotocol/telegraph-protocol-mcp@2.4.4, node v22.21.1",
+  "miner": {
+    "registration_id": 7188,
+    "slug": "slowdays-free-market-data",
+    "miner_address": "0xa13e1716645324df8068110bbc473bfc57912b14",
+    "activation_status": "active",
+    "activated_at": "2026-12-26T11:17:56Z",
+    "yaml_url": "https://slowdays-free-market-data.ethenxuy.workers.dev/miner.yaml",
+    "yaml_hash": "fa9780e312a972290e3dc3e9cea2ed61e78a92b14b6280f679236b2a8e4816f3"
+  },
+  "cross_day_summary": {
+    "utc_dates": [
+      "2026-12-26",
+      "2026-12-27"
+    ],
+    "distinct_inputs": [
+      {
+        "utc_date": "2026-12-26",
+        "intent": "STOCK_PRICE_ASX_EQUITY",
+        "params": {
+          "ticker": "BHP"
+        },
+        "answer": {
+          "price_aud": 58.66
+        },
+        "receipt_hash": "0x41de91722cdd6baadb4e09478ec568ed382958843f8ca348d06adaba71b5b84b",
+        "tx_hash": "3gSyT9rgd7StifNKKD2h4wxZBcY55iB3NCzdubKdbdL9QLxPyGT4rNV3frW7jBpvQKz9GKd4MgWkEhhuZbcCQevm",
+        "at_utc": "2026-12-26T11:42:11Z"
+      },
+      {
+        "utc_date": "2026-12-26",
+        "intent": "FX_NOW_EUR",
+        "params": {
+          "currency": "EUR"
+        },
+        "answer": {
+          "rate": 0.934596
+        },
+        "receipt_hash": "0x92157335099eb50d466f280019acb78ac832a029e41b6a5de65580c5401d3ef8",
+        "tx_hash": "JCy5Yx6gz6NgQG2Ui6BsApT8iQZJxVPMboSAoZFrvAa3pVZvjD1obD6cnMTCz1K5k1bKqZgBzGyHM8APN389XCi",
+        "at_utc": "2026-12-26T11:42:39Z"
+      },
+      {
+        "utc_date": "2026-12-27",
+        "intent": "STOCK_PRICE_ASX_EQUITY",
+        "params": {
+          "ticker": "NAB"
+        },
+        "answer": {
+          "price_aud": 35.87
+        },
+        "receipt_hash": "0xc16d4ecaf540a964efe56bfe4016a24e50f6649fd93ed6118bc1e7dfbd0bd1f2",
+        "tx_hash": "5kgHGpAwucncz7iBvU5n19hU4qUHL2TTY9TDF46EQy4eBQ4yhahunVKJ4T7g95qvaouGgzyxqnsa6arTbXV85JaX",
+        "at_utc": "2026-12-27T00:11:28Z"
+      },
+      {
+        "utc_date": "2026-12-27",
+        "intent": "FX_NOW_CAD",
+        "params": {
+          "currency": "CAD"
+        },
+        "answer": {
+          "rate": 1.434848
+        },
+        "receipt_hash": "0x660cd650129d850143a39dff259f5b1d9d4ed96905e884e6b509390e11976821",
+        "tx_hash": "3huKQLnQ3atpqaDg2S11FZvpzbgoP3KfRxj7JV1XHLY4Es4We5MkiHnsdoucYozuFhrXF4heUL2P887y24PPqFYp",
+        "at_utc": "2026-12-27T00:11:34Z"
+      },
+      {
+        "utc_date": "2026-12-27",
+        "intent": "STOCK_PRICE_US_EQUITY",
+        "params": {
+          "ticker": "AAPL"
+        },
+        "answer": {
+          "price_usd": 345.67
+        },
+        "receipt_hash": "0x4814a7a9b517745748f34874d8222d15618a96ba397ec692d2bd9838d3610409",
+        "tx_hash": "5MAZBuTwSS3oDp1rE7txxUiHazgKdkty5wZpU7qhQviTMP9aRc1GUyMp9F2sEwTwTmX7pjEJiwuAtUcUjBp1FV5X",
+        "at_utc": "2026-12-27T00:11:39Z"
+      }
+    ],
+    "distinct_input_count": 5,
+    "utc_date_count": 2
+  },
+  "direct_asks_2026_12_27": [
+    {
+      "label": "ask-7188-asx-NAB",
+      "session_log": "session-20261227-01-ask-miner-7188-asx-NAB.jsonl",
+      "question": "What is the current share price of NAB (ASX:NAB) in Australian dollars?",
+      "intent": "STOCK_PRICE_ASX_EQUITY",
+      "params": {
+        "ticker": "NAB"
+      },
+      "mcp_response_received_at": "2026-12-27T00:11:29.013Z",
+      "answer": {
+        "price_aud": 35.87
+      },
+      "field_status": {
+        "price_aud": "ok"
+      },
+      "miner": "Slowdays Free Market Data (ASX & US equities, USD FX) (id 7188)",
+      "result_shape": "intent",
+      "cost_usd": 0.01,
+      "signal_hash": "0x44915eda158427dced526807bd2ed20758e313aaef2e341ebb9004ba14ed537a",
+      "receipt": {
+        "receipt_hash": "0xc16d4ecaf540a964efe56bfe4016a24e50f6649fd93ed6118bc1e7dfbd0bd1f2",
+        "rail": "x402",
+        "payer": "FxUnLGgHH5SCfyrewfrQqcLh3YgJh7bbpUadD51wt58D",
+        "miner": "7188",
+        "intent": "STOCK_PRICE_ASX_EQUITY",
+        "amount_uusdc": "10000",
+        "epoch_id": 0,
+        "settlement": "onchain",
+        "chain": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+        "tx_hash": "5kgHGpAwucncz7iBvU5n19hU4qUHL2TTY9TDF46EQy4eBQ4yhahunVKJ4T7g95qvaouGgzyxqnsa6arTbXV85JaX",
+        "timestamp": 1798330288
+      },
+      "receipt_timestamp_iso": "2026-12-27T00:11:28Z",
+      "raw_result": {
+        "as_of": "2026-12-27T00:11:28Z",
+        "change_percent": 1.042,
+        "currency": "AUD",
+        "delayed": true,
+        "exchange": "ASX",
+        "name": "National Australia Bank Limited",
+        "ok": true,
+        "previous_close": 35.5,
+        "price_aud": 35.87,
+        "quote_time": "2026-12-24T03:10:02Z",
+        "source": "Yahoo Finance chart API (query1.finance.yahoo.com, delayed quote)",
+        "symbol": "NAB.AX",
+        "ticker": "NAB",
+        "timezone": "Australia/Sydney"
+      },
+      "cloudflare_worker_invocation": {
+        "bucket_utc": "2026-12-27T00:11:28Z",
+        "requests": 1,
+        "errors": 0,
+        "subrequests": 1,
+        "source": "Cloudflare Workers Analytics (workersInvocationsAdaptive, scriptName=slowdays-free-market-data)"
+      },
+      "solana_devnet_tx": {
+        "signature": "5kgHGpAwucncz7iBvU5n19hU4qUHL2TTY9TDF46EQy4eBQ4yhahunVKJ4T7g95qvaouGgzyxqnsa6arTbXV85JaX",
+        "slot": 537482191,
+        "blockTime": 1798330287,
+        "blockTime_iso": "2026-12-27T00:11:27Z",
+        "err": null,
+        "uusdc": "10000 (0.01 USDC)",
+        "payer_balance": "19.94 -> 19.93",
+        "miner_payout_account_balance": "66.747 -> 66.757"
+      }
+    },
+    {
+      "label": "ask-7188-fx-CAD",
+      "session_log": "session-20261227-01-ask-miner-7188-fx-CAD.jsonl",
+      "question": "What is the USD to CAD exchange rate right now?",
+      "intent": "FX_NOW_CAD",
+      "params": {
+        "currency": "CAD"
+      },
+      "mcp_response_received_at": "2026-12-27T00:11:34.500Z",
+      "answer": {
+        "rate": 1.434848
+      },
+      "field_status": {
+        "rate": "ok"
+      },
+      "miner": "Slowdays Free Market Data (ASX & US equities, USD FX) (id 7188)",
+      "result_shape": "intent",
+      "cost_usd": 0.01,
+      "signal_hash": "0x97e26a2cd2866a3748bd8a71e9c465edc00e7e0dc4fa18ba763536e8f082fa7c",
+      "receipt": {
+        "receipt_hash": "0x660cd650129d850143a39dff259f5b1d9d4ed96905e884e6b509390e11976821",
+        "rail": "x402",
+        "payer": "FxUnLGgHH5SCfyrewfrQqcLh3YgJh7bbpUadD51wt58D",
+        "miner": "7188",
+        "intent": "FX_NOW_CAD",
+        "amount_uusdc": "10000",
+        "epoch_id": 0,
+        "settlement": "onchain",
+        "chain": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+        "tx_hash": "3huKQLnQ3atpqaDg2S11FZvpzbgoP3KfRxj7JV1XHLY4Es4We5MkiHnsdoucYozuFhrXF4heUL2P887y24PPqFYp",
+        "timestamp": 1798330294
+      },
+      "receipt_timestamp_iso": "2026-12-27T00:11:34Z",
+      "raw_result": {
+        "as_of": "2026-12-27T00:02:31Z",
+        "base": "USD",
+        "currency": "CAD",
+        "next_update": "Mon, 28 Dec 2026 00:05:01 +0000",
+        "note": "rate = units of the currency per one US dollar (USD/{currency})",
+        "ok": true,
+        "provider": "https://www.exchangerate-api.com",
+        "rate": 1.434848,
+        "rate_date": "Sun, 27 Dec 2026 00:02:31 +0000",
+        "source": "open.er-api.com v6 USD reference rates (daily mid-market)"
+      },
+      "cloudflare_worker_invocation": {
+        "bucket_utc": "2026-12-27T00:11:33Z",
+        "requests": 1,
+        "errors": 0,
+        "subrequests": 1,
+        "source": "Cloudflare Workers Analytics (workersInvocationsAdaptive, scriptName=slowdays-free-market-data)"
+      },
+      "solana_devnet_tx": {
+        "signature": "3huKQLnQ3atpqaDg2S11FZvpzbgoP3KfRxj7JV1XHLY4Es4We5MkiHnsdoucYozuFhrXF4heUL2P887y24PPqFYp",
+        "slot": 537482210,
+        "blockTime": 1798330291,
+        "blockTime_iso": "2026-12-27T00:11:31Z",
+        "err": null,
+        "uusdc": "10000 (0.01 USDC)",
+        "payer_balance": "19.93 -> 19.92",
+        "miner_payout_account_balance": "66.757 -> 66.767"
+      }
+    },
+    {
+      "label": "ask-7188-us-AAPL",
+      "session_log": "session-20261227-01-ask-miner-7188-us-AAPL.jsonl",
+      "question": "What is the current share price of AAPL in US dollars?",
+      "intent": "STOCK_PRICE_US_EQUITY",
+      "params": {
+        "ticker": "AAPL"
+      },
+      "mcp_response_received_at": "2026-12-27T00:11:39.308Z",
+      "answer": {
+        "price_usd": 345.67
+      },
+      "field_status": {
+        "price_usd": "ok"
+      },
+      "miner": "Slowdays Free Market Data (ASX & US equities, USD FX) (id 7188)",
+      "result_shape": "intent",
+      "cost_usd": 0.01,
+      "signal_hash": "0xfcd752c7a4d6e4ad3776c14aeccda136865220e50edffaac7851265f7f7b7add",
+      "receipt": {
+        "receipt_hash": "0x4814a7a9b517745748f34874d8222d15618a96ba397ec692d2bd9838d3610409",
+        "rail": "x402",
+        "payer": "FxUnLGgHH5SCfyrewfrQqcLh3YgJh7bbpUadD51wt58D",
+        "miner": "7188",
+        "intent": "STOCK_PRICE_US_EQUITY",
+        "amount_uusdc": "10000",
+        "epoch_id": 0,
+        "settlement": "onchain",
+        "chain": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+        "tx_hash": "5MAZBuTwSS3oDp1rE7txxUiHazgKdkty5wZpU7qhQviTMP9aRc1GUyMp9F2sEwTwTmX7pjEJiwuAtUcUjBp1FV5X",
+        "timestamp": 1798330299
+      },
+      "receipt_timestamp_iso": "2026-12-27T00:11:39Z",
+      "raw_result": {
+        "as_of": "2026-12-27T00:11:38Z",
+        "change_percent": 0.946,
+        "currency": "USD",
+        "delayed": true,
+        "exchange": "NasdaqGS",
+        "name": "Apple Inc.",
+        "ok": true,
+        "previous_close": 342.43,
+        "price_usd": 345.67,
+        "quote_time": "2026-12-24T18:00:01Z",
+        "source": "Yahoo Finance chart API (query1.finance.yahoo.com, delayed quote)",
+        "symbol": "AAPL",
+        "ticker": "AAPL",
+        "timezone": "America/New_York"
+      },
+      "cloudflare_worker_invocation": {
+        "bucket_utc": "2026-12-27T00:11:38Z",
+        "requests": 1,
+        "errors": 0,
+        "subrequests": 1,
+        "source": "Cloudflare Workers Analytics (workersInvocationsAdaptive, scriptName=slowdays-free-market-data)"
+      },
+      "solana_devnet_tx": {
+        "signature": "5MAZBuTwSS3oDp1rE7txxUiHazgKdkty5wZpU7qhQviTMP9aRc1GUyMp9F2sEwTwTmX7pjEJiwuAtUcUjBp1FV5X",
+        "slot": 537482235,
+        "blockTime": 1798330298,
+        "blockTime_iso": "2026-12-27T00:11:38Z",
+        "err": null,
+        "uusdc": "10000 (0.01 USDC)",
+        "payer_balance": "19.92 -> 19.91",
+        "miner_payout_account_balance": "66.767 -> 66.777"
+      }
+    }
+  ],
+  "worker_output_crosscheck": {
+    "note": "Direct GETs of the live Worker at 2026-12-27T00:10:44Z-00:10:45Z returned the same values and field names that came back inside the Telegraph raw_result — distinctive to our Worker.",
+    "at_2026_12_27T00_10_44Z_asx_NAB": {
+      "price_aud": 35.87,
+      "quote_time": "2026-12-24T03:10:02Z",
+      "change_percent": 1.042,
+      "previous_close": 35.5,
+      "name": "National Australia Bank Limited"
+    },
+    "at_2026_12_27T00_10_44Z_fx_CAD": {
+      "rate": 1.434848,
+      "rate_date": "Sun, 27 Dec 2026 00:02:31 +0000"
+    },
+    "at_2026_12_27T00_10_45Z_us_AAPL": {
+      "price_usd": 345.67,
+      "quote_time": "2026-12-24T18:00:01Z",
+      "change_percent": 0.946,
+      "previous_close": 342.43,
+      "name": "Apple Inc."
+    },
+    "cloudflare_buckets_for_crosscheck_get": [
+      {
+        "bucket_utc": "2026-12-27T00:10:44Z",
+        "requests": 3,
+        "errors": 0,
+        "subrequests": 2
+      },
+      {
+        "bucket_utc": "2026-12-27T00:10:45Z",
+        "requests": 1,
+        "errors": 0,
+        "subrequests": 1
+      }
+    ],
+    "analytics_file": "cf-analytics-20261227-after-direct-asks.json"
+  },
+  "cloudflare_workers_analytics_2026_12_27_00_00_to_00_20Z": {
+    "source": "Cloudflare GraphQL workersInvocationsAdaptive, scriptName slowdays-free-market-data",
+    "buckets": [
+      {
+        "bucket_utc": "2026-12-27T00:10:44Z",
+        "requests": 3,
+        "errors": 0,
+        "subrequests": 2,
+        "note": "our 3 direct GETs: /health + /asx NAB + /fx CAD"
+      },
+      {
+        "bucket_utc": "2026-12-27T00:10:45Z",
+        "requests": 1,
+        "errors": 0,
+        "subrequests": 1,
+        "note": "our direct GET /us AAPL"
+      },
+      {
+        "bucket_utc": "2026-12-27T00:11:28Z",
+        "requests": 1,
+        "errors": 0,
+        "subrequests": 1,
+        "note": "direct ask #3 — STOCK_PRICE_ASX_EQUITY NAB"
+      },
+      {
+        "bucket_utc": "2026-12-27T00:11:33Z",
+        "requests": 1,
+        "errors": 0,
+        "subrequests": 1,
+        "note": "direct ask #4 — FX_NOW_CAD CAD"
+      },
+      {
+        "bucket_utc": "2026-12-27T00:11:38Z",
+        "requests": 1,
+        "errors": 0,
+        "subrequests": 1,
+        "note": "direct ask #5 — STOCK_PRICE_US_EQUITY AAPL"
+      }
+    ],
+    "errors_total": 0
+  },
+  "solana_devnet_settlement": {
+    "rpc": "https://api.devnet.solana.com",
+    "mint": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU (Solana Devnet USDC)",
+    "payer": "FxUnLGgHH5SCfyrewfrQqcLh3YgJh7bbpUadD51wt58D",
+    "miner_payout_account": "G53EbeTZSNsAn7bj6iMFUQnq3zpDdEbHhKkPRywo8bix",
+    "transactions": [
+      {
+        "for": "ASX NAB",
+        "signature": "5kgHGpAwucncz7iBvU5n19hU4qUHL2TTY9TDF46EQy4eBQ4yhahunVKJ4T7g95qvaouGgzyxqnsa6arTbXV85JaX",
+        "slot": 537482191,
+        "blockTime": 1798330287,
+        "blockTime_iso": "2026-12-27T00:11:27Z",
+        "err": null,
+        "uusdc": "10000 (0.01 USDC)",
+        "payer_balance": "19.94 -> 19.93",
+        "miner_balance": "66.747 -> 66.757"
+      },
+      {
+        "for": "FX CAD",
+        "signature": "3huKQLnQ3atpqaDg2S11FZvpzbgoP3KfRxj7JV1XHLY4Es4We5MkiHnsdoucYozuFhrXF4heUL2P887y24PPqFYp",
+        "slot": 537482210,
+        "blockTime": 1798330291,
+        "blockTime_iso": "2026-12-27T00:11:31Z",
+        "err": null,
+        "uusdc": "10000 (0.01 USDC)",
+        "payer_balance": "19.93 -> 19.92",
+        "miner_balance": "66.757 -> 66.767"
+      },
+      {
+        "for": "US AAPL",
+        "signature": "5MAZBuTwSS3oDp1rE7txxUiHazgKdkty5wZpU7qhQviTMP9aRc1GUyMp9F2sEwTwTmX7pjEJiwuAtUcUjBp1FV5X",
+        "slot": 537482235,
+        "blockTime": 1798330298,
+        "blockTime_iso": "2026-12-27T00:11:38Z",
+        "err": null,
+        "uusdc": "10000 (0.01 USDC)",
+        "payer_balance": "19.92 -> 19.91",
+        "miner_balance": "66.767 -> 66.777"
+      }
+    ],
+    "wallet_balance_after": "19.91 USDC (devnet)",
+    "raw_tx_file": "solana-tx-20261227-01.json"
+  },
+  "ranking_snapshot_2026_12_27_free_find_miners": {
+    "session_log": "session-20261227-02-rank-*.jsonl",
+    "note": "telegraph_find_miners with limit=100 per intent (free), fetched right after the 3 asks. miner 7188 is active and listed in all checked intents; now ranked in ASX (#4, 1.0) and US (#12, 0.945).",
+    "checked_intents": {
+      "STOCK_PRICE_ASX_EQUITY": {
+        "count": 9,
+        "7188_rank": 4,
+        "7188_score": 1,
+        "requests_served": 5
+      },
+      "STOCK_PRICE_US_EQUITY": {
+        "count": 43,
+        "7188_rank": 12,
+        "7188_score": 0.945,
+        "requests_served": 5
+      },
+      "FX_NOW_CAD": {
+        "count": 52,
+        "7188_rank": null,
+        "7188_score": null,
+        "requests_served": 5
+      }
+    },
+    "note_2026_12_26_snapshot": "FX_NOW_SEK was #27/50 score 0.9 on 2026-12-26 11:43Z; not re-checked on 2026-12-27."
+  },
+  "account_after": {
+    "mcp_spent_today_usd_2026_12_27": "0.03",
+    "mcp_spend_json": {
+      "2026-12-26": 0.06,
+      "2026-12-27": 0.03
+    },
+    "api_totals_asks": "4 asks / $0.04 (API totals still lag behind, as on 12-26)",
+    "escrow_balance_usd": "0",
+    "note": "3 cross-day asks = $0.03 from Solana Devnet USDC; cumulative direct asks 5 ($0.05) + 4 earlier ranked telegraph_ask ($0.04) = $0.09 all Solana Devnet (testnet), zero real money."
+  },
+  "files": {
+    "full_transcripts_dir": "mcp-evidence/",
+    "session_01_20261227": [
+      "session-20261227-01-account-before.jsonl",
+      "session-20261227-01-ask-miner-7188-asx-NAB.jsonl",
+      "session-20261227-01-ask-miner-7188-fx-CAD.jsonl",
+      "session-20261227-01-ask-miner-7188-us-AAPL.jsonl",
+      "session-20261227-01-account-after.jsonl",
+      "session-20261227-01-summary.json",
+      "session-20261227-01-tools-list.json",
+      "session-20261227-01-stderr.log"
+    ],
+    "session_02_rank_20261227": [
+      "session-20261227-02-rank-asx.jsonl",
+      "session-20261227-02-rank-fx-cad.jsonl",
+      "session-20261227-02-rank-us.jsonl",
+      "session-20261227-02-summary.json"
+    ],
+    "cloudflare_analytics": [
+      "cf-analytics-20261227-after-direct-asks.json"
+    ],
+    "solana_tx": [
+      "solana-tx-20261227-01.json"
+    ],
+    "calls_files": [
+      "calls-08.json",
+      "calls-09.json (invocation parameter files, kept in the task workspace)"
+    ]
+  }
+}

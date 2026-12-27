@@ -251,26 +251,33 @@ response carries `x-miner-cache: hit|miss`.
 | Compute | Cloudflare Workers (free plan: 100,000 requests/day); zero bindings, zero API keys |
 | Rate limit | 2 req/s, circuit threshold 5 / cooldown 30 s (declared in `miner.yaml`) |
 | Cache | equities 60 s, FX 300 s (edge Cache API + in-memory fallback) to stay inside fair use of the free upstreams |
-| Costs of our own test traffic | 6 paid asks total on 2026-12-26: 4 ranked `telegraph_ask` (routed to higher-ranked miners 7046/6255/6287, not #7188) + 2 direct `telegraph_ask_miner` to #7188 = $0.06 Solana Devnet USDC (testnet, faucet) |
+| Costs of our own test traffic | 9 paid asks total: 4 ranked `telegraph_ask` on 2026-12-26 (routed to higher-ranked miners 7046/6255/6287, not #7188) + 5 direct `telegraph_ask_miner` to #7188 (2 on 2026-12-26, 3 on 2026-12-27) = $0.09 Solana Devnet USDC (testnet, faucet) |
 
 ---
 
 ## Direct paid calls to #7188 (telegraph_ask_miner)
 
-Two direct calls were sent through Telegraph MCP
+Five direct calls were sent through Telegraph MCP
 (`@telegraphprotocol/telegraph-protocol-mcp@2.4.4`, Node v22.21.1, MCP protocol
 2025-06-18) with `miner: "slowdays-free-market-data"` after activation, paid $0.01 each
-via x402 on **Solana Devnet**. Receipts and session logs are in
-[`evidence/direct-ask-7188-2026-12-26.json`](evidence/direct-ask-7188-2026-12-26.json)
+via x402 on **Solana Devnet**: 2 on 2026-12-26 (BHP, EUR) and 3 on 2026-12-27 (NAB,
+CAD, AAPL) — 5 distinct inputs across two UTC dates. Receipts and session logs are in
+[`evidence/direct-ask-7188-2026-12-26.json`](evidence/direct-ask-7188-2026-12-26.json),
+[`evidence/direct-ask-7188-2026-12-27.json`](evidence/direct-ask-7188-2026-12-27.json)
 and [`evidence/mcp-sessions/`](evidence/mcp-sessions/).
 
 | # | Intent / params | Answer | Receipt hash | Receipt time (UTC) | Solana Devnet tx | Tx blockTime | CF Workers Analytics bucket |
 |---|---|---|---|---|---|---|---|
 | 1 | `STOCK_PRICE_ASX_EQUITY` `{ticker:"BHP"}` | `price_aud: 58.66` (quote_time 2026-12-24T03:10:04Z, delayed:true) | `0x41de91722cdd6baadb4e09478ec568ed382958843f8ca348d06adaba71b5b84b` | `1798285331` → 2026-12-26T11:42:11Z | `3gSyT9rgd7StifNKKD2h4wxZBcY55iB3NCzdubKdbdL9QLxPyGT4rNV3frW7jBpvQKz9GKd4MgWkEhhuZbcCQevm` (slot 537294551, err null) | 1798285330 → 11:42:10Z | 11:42:11Z: 1 request / 0 errors / 1 subrequest |
 | 2 | `FX_NOW_EUR` `{currency:"EUR"}` | `rate: 0.934596` | `0x92157335099eb50d466f280019acb78ac832a029e41b6a5de65580c5401d3ef8` | `1798285359` → 2026-12-26T11:42:39Z | `JCy5Yx6gz6NgQG2Ui6BsApT8iQZJxVPMboSAoZFrvAa3pVZvjD1obD6cnMTCz1K5k1bKqZgBzGyHM8APN389XCi` (slot 537294662, err null) | 1798285357 → 11:42:37Z | 11:42:38Z: 1 request / 0 errors / 1 subrequest |
+| 3 | `STOCK_PRICE_ASX_EQUITY` `{ticker:"NAB"}` | `price_aud: 35.87` (quote_time 2026-12-24T03:10:02Z, delayed:true) | `0xc16d4ecaf540a964efe56bfe4016a24e50f6649fd93ed6118bc1e7dfbd0bd1f2` | `1798330288` → 2026-12-27T00:11:28Z | `5kgHGpAwucncz7iBvU5n19hU4qUHL2TTY9TDF46EQy4eBQ4yhahunVKJ4T7g95qvaouGgzyxqnsa6arTbXV85JaX` (slot 537482191, err null) | 1798330287 → 00:11:27Z | 00:11:28Z: 1 request / 0 errors / 1 subrequest |
+| 4 | `FX_NOW_CAD` `{currency:"CAD"}` | `rate: 1.434848` | `0x660cd650129d850143a39dff259f5b1d9d4ed96905e884e6b509390e11976821` | `1798330294` → 2026-12-27T00:11:34Z | `3huKQLnQ3atpqaDg2S11FZvpzbgoP3KfRxj7JV1XHLY4Es4We5MkiHnsdoucYozuFhrXF4heUL2P887y24PPqFYp` (slot 537482210, err null) | 1798330291 → 00:11:31Z | 00:11:33Z: 1 request / 0 errors / 1 subrequest |
+| 5 | `STOCK_PRICE_US_EQUITY` `{ticker:"AAPL"}` | `price_usd: 345.67` (quote_time 2026-12-24T18:00:01Z, delayed:true) | `0x4814a7a9b517745748f34874d8222d15618a96ba397ec692d2bd9838d3610409` | `1798330299` → 2026-12-27T00:11:39Z | `5MAZBuTwSS3oDp1rE7txxUiHazgKdkty5wZpU7qhQviTMP9aRc1GUyMp9F2sEwTwTmX7pjEJiwuAtUcUjBp1FV5X` (slot 537482235, err null) | 1798330298 → 00:11:38Z | 00:11:38Z: 1 request / 0 errors / 1 subrequest |
 
-Both receipts: `rail: x402`, `settlement: onchain`, `chain: solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1`
+All five receipts: `rail: x402`, `settlement: onchain`, `chain: solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1`
 (Solana Devnet), `amount_uusdc: 10000`, `miner: "7188"`, `field_status: ok`.
+The Solana Devnet payer balance went 19.94 → 19.91 USDC over the three 2026-12-27 calls
+(19.96 → 19.94 over the two 2026-12-26 calls).
 
 **Same-second cross-check.** Each paid request is independently visible in three places:
 the Telegraph receipt timestamp, the Solana Devnet transaction `blockTime`, and the
@@ -279,10 +286,15 @@ Cloudflare Workers Analytics bucket for script `slowdays-free-market-data` (1 re
 (`ok`, `ticker`, `symbol`, `price_aud`, `change_percent`, `quote_time`, `as_of`,
 `delayed`, `source`, `timezone`) are identical to a direct `GET` of the Worker two
 minutes earlier and to the Worker's own response shape. Analytics raw responses:
-[`evidence/cf-analytics-20261226-after-direct-asks.json`](evidence/cf-analytics-20261226-after-direct-asks.json)
-and [`evidence/cf-analytics-20261226.json`](evidence/cf-analytics-20261226.json).
+[`evidence/cf-analytics-20261226-after-direct-asks.json`](evidence/cf-analytics-20261226-after-direct-asks.json),
+[`evidence/cf-analytics-20261226.json`](evidence/cf-analytics-20261226.json) and
+[`evidence/cf-analytics-20261227-after-direct-asks.json`](evidence/cf-analytics-20261227-after-direct-asks.json).
+For the 2026-12-27 calls the Worker was also queried directly one minute earlier
+(00:10:44Z–00:10:45Z: NAB 35.87, CAD 1.434848, AAPL 345.67) and returned the same values.
 
-### Ranking snapshot (free `telegraph_find_miners`, 2026-12-26T11:43Z)
+### Ranking snapshots (free `telegraph_find_miners`, limit 100)
+
+2026-12-26T11:43Z:
 
 | Intent | Miners in list | #7188 rank / score |
 |---|---:|---|
@@ -291,6 +303,13 @@ and [`evidence/cf-analytics-20261226.json`](evidence/cf-analytics-20261226.json)
 | `STOCK_PRICE_US_EQUITY` | 41 | active, not yet ranked |
 | `FX_NOW_EUR` | 51 | active, not yet ranked |
 | `FX_NOW_CAD` | 50 | active, not yet ranked |
+
+2026-12-27T00:13Z (free `telegraph_find_miners`, limit 100; `STOCK_PRICE_ASX_EQUITY`,
+`STOCK_PRICE_US_EQUITY`, `FX_NOW_CAD` only): `STOCK_PRICE_ASX_EQUITY` 9 miners, #7188
+**#4** / 1.0; `STOCK_PRICE_US_EQUITY` 43 miners, #7188 **#12** / 0.945;
+`FX_NOW_CAD` 52 miners, active, not yet ranked. `FX_NOW_EUR` and `FX_NOW_SEK` were not
+re-checked (`FX_NOW_SEK` was #27 of 50, score 0.9, at 2026-12-26T11:43Z).
+`requests_served` for #7188 was 5 at that snapshot.
 
 Ranked routing (`telegraph_ask`) has **not** yet earned points for #7188: four ranked
 asks on 2026-12-26 were routed to higher-ranked existing miners (7046, 6255, 6287) while
@@ -403,7 +422,12 @@ auth headers, no local paths. Transient HTTP headers (cf-ray/NEL tokens) were om
 
 | File | What it shows |
 |---|---|
-| [`evidence/direct-ask-7188-2026-12-26.md`](evidence/direct-ask-7188-2026-12-26.md) / `.json` | Structured record of the 2 direct `telegraph_ask_miner` calls: questions, params, answers, receipts, Solana Devnet settlement, cross-check, ranking snapshot |
+| [`evidence/direct-ask-7188-2026-12-26.md`](evidence/direct-ask-7188-2026-12-26.md) / `.json` | Structured record of the 2 direct `telegraph_ask_miner` calls on 2026-12-26: questions, params, answers, receipts, Solana Devnet settlement, cross-check, ranking snapshot |
+| [`evidence/direct-ask-7188-2026-12-27.md`](evidence/direct-ask-7188-2026-12-27.md) / `.json` | Structured record of the 3 cross-UTC-date direct `telegraph_ask_miner` calls on 2026-12-27 (NAB, CAD, AAPL): answers, receipts, Solana Devnet settlement, cross-check, ranking snapshot |
+| [`evidence/cf-analytics-20261227-after-direct-asks.json`](evidence/cf-analytics-20261227-after-direct-asks.json) | Cloudflare Workers Analytics buckets 2026-12-27T00:00–00:20Z (00:11:28Z / 00:11:33Z / 00:11:38Z: 1 req / 0 err / 1 subrequest each) |
+| [`evidence/solana-tx-20261227-01.json`](evidence/solana-tx-20261227-01.json) | `getTransaction` token-balance deltas for the 3 Solana Devnet transactions of 2026-12-27 |
+| [`evidence/mcp-sessions/session-20261227-01-*`](evidence/mcp-sessions/) | MCP stdio transcripts: account before, direct asks NAB / CAD / AAPL (request + result + receipt), account after |
+| [`evidence/mcp-sessions/session-20261227-02-*`](evidence/mcp-sessions/) | Free `telegraph_find_miners` ranking snapshots for ASX, US and FX_NOW_CAD (2026-12-27T00:13Z) |
 | [`evidence/cf-analytics-20261226-after-direct-asks.json`](evidence/cf-analytics-20261226-after-direct-asks.json) | Cloudflare Workers Analytics per-minute buckets around the 2 direct asks (11:42:11Z / 11:42:38Z: 1 req / 0 err / 1 subrequest each) |
 | [`evidence/cf-analytics-20261226.json`](evidence/cf-analytics-20261226.json) | Wider Cloudflare Workers Analytics export for 2026-12-26 |
 | [`evidence/mcp-sessions/session-20261226-05-*`](evidence/mcp-sessions/) | MCP stdio transcripts: tools/list, `telegraph_find_miners`, `telegraph_account`, direct ask ASX BHP (request + result + receipt) |
