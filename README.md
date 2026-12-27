@@ -188,10 +188,11 @@ npx -y @telegraphprotocol/telegraph-protocol-mcp@2.4.4
 ```
 
 This starts a **stdio MCP server** (protocol 2025-06-18; package bin `telegraph-protocol-mcp`,
-pinned at 2.4.4) and prints nothing on its own — that is expected: it speaks JSON-RPC over
-stdin/stdout to an MCP client. Point your MCP client at it with your Anjoman API key as
-described at <https://anjoman.ai/docs/using/mcp-server#any-mcp-client>; the full stdio
-transcripts we recorded (tools/list, requests, results, receipts) are in
+pinned at 2.4.4). On start it prints one banner line (`[telegraph-mcp] v2.4.4 on
+https://devnode.telegraphprotocol.com; …`) and then waits for JSON-RPC on stdin/stdout — it
+is not a one-shot CLI. Point your MCP client at it with your Anjoman API key as described
+at <https://anjoman.ai/docs/using/mcp-server#any-mcp-client>; the full stdio transcripts we
+recorded (tools/list, requests, results, receipts) are in
 [`evidence/mcp-sessions/`](evidence/mcp-sessions/). The package has no `ask` sub-command —
 the call is the MCP tool `telegraph_ask_miner` with:
 
