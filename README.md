@@ -1,5 +1,7 @@
 # Slowdays Free Market Data — Telegraph Miner #7188
 
+[![Slowdays Free Market Data — demo video (3:01, click to play)](docs/demo-hero.png)](https://slowdays.cv/telegraph-s2/)
+
 A free, key-less **Cloudflare Worker** that answers five canonical
 [Telegraph Protocol](https://github.com/telegraphprotocol/telegraph-mcp) Intents
 from public, no-auth market-data endpoints:
@@ -27,6 +29,47 @@ from public, no-auth market-data endpoints:
 > **x402 on Solana Devnet USDC**. No real money, no mainnet transactions. No independent
 > consumers yet — all usage so far is our own self-use.
 
+**Design tradeoff, in one sentence:** we traded real-time, execution-grade feeds and an
+SLA for a zero-key, zero-dependency, $0-serving-cost Cloudflare Worker on free public
+data — and every answer carries its unit, `quote_time` / `rate_date`, `as_of`, `source`
+and a `delayed` flag, so a delayed reference mark can never pass itself off as a live tick.
+
+## Verify in 30 seconds
+
+From a clean clone (`git clone https://github.com/xuy227606-star/slowdays-free-market-data && cd slowdays-free-market-data`)
+or straight from this page — no API key, no install, no account:
+
+```bash
+./verify-live.sh      # 9 live checks in ~3 s: 4 answers, 4 refusal paths, miner.yaml hash
+```
+
+Or by hand, in this order:
+
+```bash
+# 1) liveness — expect HTTP 200 with "ok":true
+curl -sS https://slowdays-free-market-data.ethenxuy.workers.dev/health
+
+# 2) a live answer — expect HTTP 200 with "price_aud":58.66 (or the latest close) and "delayed":true
+curl -sS "https://slowdays-free-market-data.ethenxuy.workers.dev/asx/price?ticker=BHP"
+
+# 3) the exact bytes served at /miner.yaml hash to the on-chain yamlHash of registration #7188
+curl -sS https://slowdays-free-market-data.ethenxuy.workers.dev/miner.yaml | sha256sum
+# fa9780e312a972290e3dc3e9cea2ed61e78a92b14b6280f679236b2a8e4816f3  -
+
+# 4) it refuses instead of guessing — expect HTTP 404 with "ticker_not_found"
+curl -sS -o /dev/null -w "%{http_code}\n" "https://slowdays-free-market-data.ethenxuy.workers.dev/asx/price?ticker=ZZQX"
+```
+
+Then follow the proof trail (every claim points at a file in this repo):
+
+| Proof | Where to look |
+|---|---|
+| Node record: `active` since 2026-12-26T11:17:56Z, 5/5 Intents approved, `routable: true` | <https://devnode.telegraphprotocol.com/api/miners/7188> · [`evidence/live-evidence/devnode-miner-7188-active-20261226T1143Z.json`](evidence/live-evidence/devnode-miner-7188-active-20261226T1143Z.json) |
+| 5 paid `telegraph_ask_miner` calls to #7188 — 5 distinct inputs, 2 UTC dates; each receipt matched to a Solana Devnet tx and to the Cloudflare Analytics bucket in the same second | [Direct paid calls to #7188](#direct-paid-calls-to-7188-telegraph_ask_miner) · [`evidence/direct-ask-7188-2026-12-26.json`](evidence/direct-ask-7188-2026-12-26.json) · [`evidence/direct-ask-7188-2026-12-27.json`](evidence/direct-ask-7188-2026-12-27.json) |
+| 3:01 demo video — live curl, failure paths, receipt → tx → CF Analytics, ranking, limits | <https://slowdays.cv/telegraph-s2/> |
+| Test suite 29/29 against live upstreams; YAML validated against the devnode's own Intent definitions | [`test/last-run.json`](test/last-run.json) · `node test/local-test.mjs` |
+| Submission & tracking | GitHub bounty #194 ([submission](https://github.com/telegraphprotocol/bounties/issues/194#issuecomment-8109440452)) and #201 ([submission](https://github.com/telegraphprotocol/bounties/issues/201#issuecomment-8109479618)) — both `status:review` since 2026-12-27 · Anjoman Season II Part 2 form submitted 2026-12-27 02:26 UTC |
+
 ---
 
 ## Status — Miner #7188
@@ -43,6 +86,8 @@ from public, no-auth market-data endpoints:
 | Activation status | **`active`** since `2026-12-26T11:17:56Z`, `rejection_reason: null` |
 | Node record | <https://devnode.telegraphprotocol.com/api/miners/7188> |
 | Worker live since | 2026-12-26T02:58Z (Cloudflare Workers global edge) |
+| Demo video (3:01) | <https://slowdays.cv/telegraph-s2/> |
+| Submission | GitHub bounty #194 ([comment](https://github.com/telegraphprotocol/bounties/issues/194#issuecomment-8109440452)) and #201 ([comment](https://github.com/telegraphprotocol/bounties/issues/201#issuecomment-8109479618)), both `status:review` since 2026-12-27; Anjoman Season II Part 2 form submitted 2026-12-27T02:26Z |
 
 The node record is snapshotted in
 [`evidence/live-evidence/devnode-miner-7188-active-20261226T1143Z.json`](evidence/live-evidence/devnode-miner-7188-active-20261226T1143Z.json)
@@ -140,11 +185,15 @@ curl -s "https://slowdays-free-market-data.ethenxuy.workers.dev/miner.yaml" | sh
 
 ```bash
 npx -y @telegraphprotocol/telegraph-protocol-mcp@2.4.4
-# stdio MCP server (protocol 2025-06-18); configure your Anjoman API key as described at
-# https://anjoman.ai/docs/using/mcp-server#any-mcp-client
 ```
 
-Then call `telegraph_ask_miner` with:
+This starts a **stdio MCP server** (protocol 2025-06-18; package bin `telegraph-protocol-mcp`,
+pinned at 2.4.4) and prints nothing on its own — that is expected: it speaks JSON-RPC over
+stdin/stdout to an MCP client. Point your MCP client at it with your Anjoman API key as
+described at <https://anjoman.ai/docs/using/mcp-server#any-mcp-client>; the full stdio
+transcripts we recorded (tools/list, requests, results, receipts) are in
+[`evidence/mcp-sessions/`](evidence/mcp-sessions/). The package has no `ask` sub-command —
+the call is the MCP tool `telegraph_ask_miner` with:
 
 ```json
 {"miner":"slowdays-free-market-data","intent":"STOCK_PRICE_ASX_EQUITY","params":{"ticker":"BHP"},
@@ -156,17 +205,27 @@ Payment in the evidence below is x402 on Solana Devnet (testnet USDC, no real mo
 
 ### 3. Run it yourself / run the tests
 
+Requirements: Node ≥ 20 (the recorded run used v22.21.1), Python 3 with PyYAML
+(`pip install pyyaml`), and network access to the free upstreams and the devnode. The
+Worker itself has zero runtime dependencies.
+
 ```bash
-node test/local-test.mjs        # 29/29 passed (hits the live free upstreams; needs network)
+node test/local-test.mjs        # 29/29 passed (re-run 2026-12-27; hits the live free upstreams, needs network)
 python3 test/validate_yaml.py   # 0 failed, 0 warnings (PyYAML + live devnode intent definitions)
 python3 test/embed_yaml.py      # regenerates src/miner-yaml.js from miner.yaml (exact bytes)
 ```
 
-To deploy to your own Cloudflare account: `npx wrangler deploy` (config in `wrangler.toml`,
-no account ID or credentials committed). **Do not edit `miner.yaml`** unless you intend to
-re-register: its sha256 must stay equal to the on-chain `yamlHash`
-(`fa9780e3…16f3`). If you do edit it, re-run `test/embed_yaml.py`, `test/validate_yaml.py`,
-recompute sha256, and redeploy both modules.
+These tests hit live upstreams (Yahoo Finance, open.er-api.com), so values move with the
+market and a check can fail if an upstream changes its schema — the recorded run is
+[`test/last-run.json`](test/last-run.json).
+
+Deploying is optional and not needed to verify the live Worker: the live instance was
+deployed through the Cloudflare API, not with Wrangler. `npx wrangler deploy` (config in
+`wrangler.toml`, no account ID or credentials committed) should work from your own
+Cloudflare account after `npx wrangler login`, but it is **not exercised in this
+repository**. **Do not edit `miner.yaml`** unless you intend to re-register: its sha256
+must stay equal to the on-chain `yamlHash` (`fa9780e3…16f3`). If you do edit it, re-run
+`test/embed_yaml.py`, `test/validate_yaml.py`, recompute sha256, and redeploy both modules.
 
 ---
 
@@ -311,9 +370,11 @@ For the 2026-12-27 calls the Worker was also queried directly one minute earlier
 re-checked (`FX_NOW_SEK` was #27 of 50, score 0.9, at 2026-12-26T11:43Z).
 `requests_served` for #7188 was 5 at that snapshot.
 
-Ranked routing (`telegraph_ask`) has **not** yet earned points for #7188: four ranked
-asks on 2026-12-26 were routed to higher-ranked existing miners (7046, 6255, 6287) while
-#7188 was pending. Direct routing (`telegraph_ask_miner`) works, as shown above.
+The ranks and scores above are what the free `telegraph_find_miners` tool returned at those
+timestamps (not our own metric; rankings drift). Ranked routing (`telegraph_ask`) has
+**not** yet reached #7188 and **0 ranked-routing points are claimed**: four ranked asks on
+2026-12-26 were routed to higher-ranked existing miners (7046, 6255, 6287) while #7188 was
+pending. Direct routing (`telegraph_ask_miner`) works, as shown above.
 
 ---
 
@@ -395,23 +456,21 @@ Source: `GET https://devnode.telegraphprotocol.com/engine/v1/intents/STOCK_PRICE
 
 ---
 
-## Limitations
+## Honest limitations → mitigation → evidence
 
-- **5 Intents only**: ASX equities in AUD, US equities in USD, and USD→EUR/CAD/SEK FX.
-  Other currencies/tickers return explicit errors.
-- **Delayed / reference data**: equities are ~20 min delayed during market hours (last close
-  otherwise); FX is a daily mid-market reference that updates once per day.
-- **Testnet only**: registration is on Ethereum Sepolia; paid calls settled on Solana Devnet
-  USDC via x402. No real money, no mainnet activity.
-- **Anjoman escrow**: the dashboard escrow deposit currently fails with a platform paymaster
-  error (reference `565f4be2`); the account's Solana x402 payment path was used instead, so
-  escrow balance stayed $0.
-- **Usage so far is self-use**: no independent consumer groups yet; ranked routing not yet
-  earned. See the ranking snapshot above.
-- **No SLA**: best-effort free service on Cloudflare Workers; upstream free endpoints can be
-  slow or unavailable (handled with fallback hosts and explicit 502 errors).
-- `FX_NOW_CAD` validation basis is `liveness_only`; the other four are `graded`.
-- **AI-assisted work**; all numbers in this README come from the evidence files linked here.
+| Limitation | Mitigation | Evidence |
+|---|---|---|
+| **Delayed / reference data**: equity quotes are ~20 min delayed while the exchange trades (last close otherwise); FX is a daily mid-market reference | Every answer carries `delayed: true` (equities), `quote_time` / `rate_date`, the read time `as_of`, the unit and `source`; never described as real-time or execution-grade | Live samples under [Quickstart](#quickstart) · [`test/last-run.json`](test/last-run.json) |
+| **5 Intents only** (ASX in AUD, US in USD, USD→EUR/CAD/SEK) | Strict input validation; unknown ticker → 404 `ticker_not_found`, unsupported currency → 400 `unsupported_currency`; never a guess | [Failure cases](#failure-cases-live-2026-12-26) · [`evidence/live-evidence/asx_unknown_404.json`](evidence/live-evidence/asx_unknown_404.json) |
+| **Free upstream limits / downtime** (Yahoo Finance, open.er-api.com) | Fallback host `query2.finance.yahoo.com` and ECB fallback `api.frankfurter.dev`; 60 s equity / 300 s FX cache; circuit breaker (5 / 30 s); explicit 502 `upstream_unavailable` | Offline fixtures in the 29-check suite (3 PASS) · `rate_limit_per_sec`, `cache_ttl_sec`, `circuit_*` in [`miner.yaml`](miner.yaml) |
+| **Testnet only**: registration on Ethereum Sepolia, paid calls via x402 on Solana Devnet USDC | No mainnet claim anywhere; every hash is published so the testnet records can be checked | Registration tx in [Status](#status--miner-7188) · 5 Solana tx hashes in [Direct paid calls](#direct-paid-calls-to-7188-telegraph_ask_miner) |
+| **No independent consumers yet** — all usage is our own self-use | Disclosed up front; instead of asserting demand, 5 paid direct calls / 5 distinct inputs / 2 UTC dates are shown with three-way cross-checks (receipt, Solana tx, Cloudflare Analytics bucket in the same second) | [`evidence/direct-ask-7188-2026-12-26.json`](evidence/direct-ask-7188-2026-12-26.json), [`…-12-27.json`](evidence/direct-ask-7188-2026-12-27.json), [`evidence/mcp-sessions/`](evidence/mcp-sessions/) |
+| **Ranked routing not yet earned** (0 points claimed) | Disclosed as-is; ranking snapshots kept so the position is checkable (ASX #4 of 9, score 1.0; US #12 of 43, score 0.945) | [Ranking snapshots](#ranking-snapshots-free-telegraph_find_miners-limit-100) · [`evidence/mcp-sessions/session-20261227-02-*`](evidence/mcp-sessions/) |
+| **Anjoman escrow deposit blocked** by a platform paymaster error (reference `565f4be2`) | Used the account's Solana x402 payment path instead; escrow stayed $0; receipts show `rail: x402`, `settlement: onchain` | [`evidence/direct-ask-7188-2026-12-27.md`](evidence/direct-ask-7188-2026-12-27.md) |
+| **`FX_NOW_CAD` is `liveness_only`** (not graded); the other four Intents are `graded` | Stated as-is, not upgraded; the endpoint is still tested live and cross-checked against ECB (0.108% on 2026-12-27) | [Validation matrix](#validation-matrix) · [`test/last-run.json`](test/last-run.json) |
+| **`onchain.ready=false` on the ASX Intent** — the platform's own schema says `"price_aud" has no decimals` | Platform-side Intent definition, not a miner setting; `miner.yaml` was deliberately not changed (it would move the sha256 away from the on-chain `yamlHash`); the Intent is `active`, `approved`, `routable`, and paid calls succeed | [Platform onchain schema note](#platform-onchain-schema-note-onchainreadyfalse) · [`evidence/live-evidence/devnode-intent-STOCK_PRICE_ASX_EQUITY.json`](evidence/live-evidence/devnode-intent-STOCK_PRICE_ASX_EQUITY.json) |
+| **No SLA** — best-effort free service on the Cloudflare Workers free plan | Explicit 502 errors instead of fabricated values; edge latency measured (0.056 s health, 0.118 s ASX, 0.764 s uncached FX) | [Latency & cost](#latency--cost) · [Failure cases](#failure-cases-live-2026-12-26) |
+| **AI-assisted work** | Every number in this README traces to an evidence file linked here | [Evidence index](#evidence-index) |
 
 ---
 
@@ -422,6 +481,8 @@ auth headers, no local paths. Transient HTTP headers (cf-ray/NEL tokens) were om
 
 | File | What it shows |
 |---|---|
+| [`docs/demo-hero.png`](docs/demo-hero.png) | Title frame of the 3:01 demo video linked at the top of this README (video: <https://slowdays.cv/telegraph-s2/>) |
+| [`verify-live.sh`](verify-live.sh) | One-command live check: 9 curl-based PASS/FAIL checks (4 answers, 4 refusal paths, `miner.yaml` sha256 = on-chain `yamlHash`) |
 | [`evidence/direct-ask-7188-2026-12-26.md`](evidence/direct-ask-7188-2026-12-26.md) / `.json` | Structured record of the 2 direct `telegraph_ask_miner` calls on 2026-12-26: questions, params, answers, receipts, Solana Devnet settlement, cross-check, ranking snapshot |
 | [`evidence/direct-ask-7188-2026-12-27.md`](evidence/direct-ask-7188-2026-12-27.md) / `.json` | Structured record of the 3 cross-UTC-date direct `telegraph_ask_miner` calls on 2026-12-27 (NAB, CAD, AAPL): answers, receipts, Solana Devnet settlement, cross-check, ranking snapshot |
 | [`evidence/cf-analytics-20261227-after-direct-asks.json`](evidence/cf-analytics-20261227-after-direct-asks.json) | Cloudflare Workers Analytics buckets 2026-12-27T00:00–00:20Z (00:11:28Z / 00:11:33Z / 00:11:38Z: 1 req / 0 err / 1 subrequest each) |
@@ -450,9 +511,12 @@ auth headers, no local paths. Transient HTTP headers (cf-ray/NEL tokens) were om
 .
 ├── README.md
 ├── LICENSE                     # MIT (our code)
+├── verify-live.sh              # one-command live verification (9 curl checks; run it first)
 ├── miner.yaml                  # Telegraph Miner Standard v2 (do not edit; sha256 = on-chain yamlHash)
 ├── wrangler.toml               # Cloudflare Worker config (no account ID, no credentials)
 ├── package.json                # npm test / npm run validate-yaml
+├── docs/
+│   └── demo-hero.png           # title frame of the 3:01 demo video
 ├── src/
 │   ├── worker.js               # Worker (pure ES module, zero dependencies)
 │   └── miner-yaml.js           # generated by test/embed_yaml.py; served at GET /miner.yaml
@@ -463,9 +527,11 @@ auth headers, no local paths. Transient HTTP headers (cf-ray/NEL tokens) were om
 │   └── last-run.json           # evidence of the last local test run (29/29)
 └── evidence/
     ├── direct-ask-7188-2026-12-26.{md,json}
-    ├── cf-analytics-20261226*.json
+    ├── direct-ask-7188-2026-12-27.{md,json}
+    ├── cf-analytics-20261226*.json, cf-analytics-20261227*.json
+    ├── solana-tx-20261227-01.json
     ├── live-evidence/*.json
-    └── mcp-sessions/session-20261226-0{5,6,7}-*
+    └── mcp-sessions/session-20261226-0{5,6,7}-*, session-20261227-0{1,2}-*
 ```
 
 ## Licence
